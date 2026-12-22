@@ -19,14 +19,14 @@
  dim_beneficiario |    25
  dim_categoria    |    15
  dim_etapa        |     9
- dim_material     |   139
+ dim_material     |   196
  dim_modalidad    |    11
  dim_obra         |    25
- dim_proveedor    |   580
- dim_tiempo       |  1827
- dim_tipo_orden   |    13
- fact_oportunidad |   330
- fact_pedido      |  2729
+ dim_proveedor    |  1226
+ dim_tiempo       |  3653
+ dim_tipo_orden   |    25
+ fact_oportunidad |   586
+ fact_pedido      |  5319
 (11 rows)
 
                                   Table "dwh.fact_oportunidad"

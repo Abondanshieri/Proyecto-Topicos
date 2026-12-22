@@ -5,37 +5,44 @@ CREATE VIEW
 CREATE VIEW
  conversion_pct | ciclo_promedio | pipeline_ponderado 
 ----------------+----------------+--------------------
-           74.6 |           42.8 |         1455479.52
+           76.9 |           38.8 |          349942.78
 (1 row)
 
  pedidos | monto_vigente 
 ---------+---------------
-    2729 |   64631874.28
+    5319 |  102161382.04
 (1 row)
 
  solicitudes | monto_base | monto_ponderado | con_monto_estimado | sin_monto 
 -------------+------------+-----------------+--------------------+-----------
-           9 | 2028701.00 |      1455479.52 |                  8 |         1
+           4 |  467835.00 |       349942.78 |                  3 |         0
 (1 row)
 
  tipo_beneficiario | aprobadas | perdidas | conversion_pct 
 -------------------+-----------+----------+----------------
- COMUNIDADES       |        75 |       36 |           67.6
- INSTITUCIONAL     |         2 |        3 |           40.0
- MICROCUENCA       |        30 |        8 |           78.9
- NO_IDENTIFICADO   |         1 |        2 |           33.3
- SISTEMA_RIEGO     |       127 |       31 |           80.4
-(5 rows)
+ COMUNIDADES       |        84 |       42 |           66.7
+ INSTITUCIONAL     |         3 |        3 |           50.0
+ MICROCUENCA       |        73 |       25 |           74.5
+ NO_IDENTIFICADO   |        87 |       19 |           82.1
+ SIN_ESPECIFICAR   |        18 |        2 |           90.0
+ SISTEMA_RIEGO     |       172 |       40 |           81.1
+(6 rows)
 
  contratos | promedio | mediana 
 -----------+----------+---------
-       218 |     42.8 |      36
+       377 |     38.8 |      34
 (1 row)
 
  anio | ordenes | monto_vigente 
 ------+---------+---------------
+ 2018 |     191 |    1382942.78
+ 2019 |     196 |    1292432.32
+ 2020 |     769 |    5145876.66
+ 2021 |     233 |    3455567.57
+ 2022 |     322 |    3370964.62
+ 2023 |     879 |   22881723.81
  2024 |    1142 |   26631364.41
  2025 |    1076 |   28131177.06
  2026 |     511 |    9869332.81
-(3 rows)
+(9 rows)
 

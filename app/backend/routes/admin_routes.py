@@ -143,7 +143,7 @@ def estado():
         "version": VERSION,
         "python": sys.version.split()[0],
         "servidor_hora": database.ahora(),
-        "fecha_corte": kpi_routes.FECHA_CORTE.isoformat(),
+        "fecha_corte": kpi_routes.fecha_corte().isoformat(),
         "datamart_dir": str(fuente),
         "tablas": tablas,
         "filas_total": sum(t["filas"] for t in tablas),

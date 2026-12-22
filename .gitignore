@@ -16,3 +16,6 @@ __pycache__/
 
 # Clave de firma de sesiones (se crea sola en la primera ejecución)
 app/backend/.secreto
+
+# Videos: se comparten aparte
+*.mp4

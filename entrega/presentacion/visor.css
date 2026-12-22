@@ -1,0 +1,31 @@
+/* ---------- Visor de código ---------- */
+.abrir-codigo { position:fixed; z-index:6; top:calc(4vh - 6px); right:calc(6vw + 9.5em); display:flex; gap:.5em; align-items:center; font:700 .82em "Bricolage Grotesque",sans-serif; color:var(--noche); background:var(--color,var(--franco)); border:0; border-radius:99px; padding:.55em 1.05em; cursor:pointer; transition:transform .16s var(--ease) }
+.abrir-codigo:active { transform:scale(.97) }
+.abrir-codigo kbd { font:600 .75em ui-monospace,Consolas,monospace; border:1px solid rgba(8,26,46,.4); border-radius:5px; padding:0 .35em }
+#visor { position:fixed; inset:0; z-index:20; display:grid; grid-template-rows:auto 1fr; gap:.7em; padding:2.4vh 2.2vw; background:rgba(5,17,31,.97); visibility:hidden; opacity:0; transform:scale(.98); transform-origin:75% 0; transition:opacity .2s var(--ease), transform .2s var(--ease), visibility 0s .2s }
+#visor.ver { visibility:visible; opacity:1; transform:none; transition:opacity .2s var(--ease), transform .2s var(--ease) }
+#visor header { display:flex; flex-wrap:wrap; gap:.5em; align-items:center; font-size:.78em }
+#visor button, #visor select { font:inherit; color:var(--texto); background:var(--lago); border:1px solid var(--borde); border-radius:10px; padding:.4em .85em; cursor:pointer }
+#visor button:active { transform:scale(.97) }
+#visor .pestana[aria-selected="true"] { background:var(--color,var(--franco)); border-color:transparent; color:var(--noche); font-weight:700 }
+#visor .derecha { margin-left:auto; display:flex; gap:.4em }
+#visor .cuerpo { display:grid; grid-template-columns:minmax(0,1fr) clamp(260px,29vw,560px); gap:1.2vw; min-height:0 }
+#visor .hoja { display:flex; flex-direction:column; min-height:0; background:#061424; border:1px solid var(--borde); border-radius:14px; overflow:hidden }
+#visor .ruta { padding:.45em 1em; font:600 .72em ui-monospace,Consolas,monospace; color:var(--suave); border-bottom:1px solid var(--borde) }
+#visor pre { flex:1; overflow:auto; font:var(--tam,16px)/1.55 ui-monospace,"Cascadia Code",Consolas,monospace; padding:.6em 0; tab-size:4 }
+#visor pre div { display:flex; gap:1em; padding-right:1em; white-space:pre; opacity:.5; border-left:4px solid transparent }
+#visor pre div b { flex:none; width:3.2em; text-align:right; font-weight:400; color:var(--tenue); user-select:none }
+#visor pre div.sel { opacity:1; background:rgba(242,172,42,.14); border-left-color:var(--d) }
+#visor pre i { font-style:normal } #visor pre .k { color:#7cc7ff } #visor pre .s { color:#8ee6c4 } #visor pre .c { color:#8aa5bb; font-style:italic } #visor pre .n { color:#ffb98a }
+#visor aside { overflow:auto; display:flex; flex-direction:column; gap:.8em; font-size:.82em }
+#visor aside h3 { font-size:1.35em; margin:0 }
+#visor aside ul { list-style:none; display:flex; flex-direction:column; gap:.5em }
+#visor aside li { padding-left:.8em; border-left:3px solid var(--d) }
+#visor table { width:100%; border-collapse:collapse; font-size:.86em; background:var(--lago) }
+#visor caption { text-align:left; color:var(--suave); padding-bottom:.3em }
+#visor td, #visor th { border:1px solid var(--borde); padding:.25em .4em; text-align:right; white-space:nowrap }
+#visor pre:focus { outline:none }
+#visor th { color:var(--a); font-weight:700 } #visor td:first-child, #visor th:first-child { text-align:left }
+#visor .pregunta { border:1px solid var(--borde); border-radius:12px; padding:.7em .9em }
+#visor .pregunta b { display:block; color:var(--color,var(--franco)); margin-bottom:.2em }
+@media (prefers-reduced-motion: reduce) { #visor, #visor.ver { transform:none; transition:none } }

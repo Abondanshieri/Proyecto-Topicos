@@ -80,7 +80,7 @@ code { font-family:Consolas,"Cascadia Mono",monospace; font-size:.9em; backgroun
 #notas b { color:var(--color) }
 
 /* Portada */
-.portada h1 span { display:block }
+.portada h1 > span { display:block }
 .portada h1 .dos { color:var(--a) }
 .equipo { margin-top:2.2em; display:flex; gap:2.2em; flex-wrap:wrap; align-items:flex-end }
 .equipo .p b { display:block; font-family:"Bricolage Grotesque"; font-size:1.25em }
@@ -259,10 +259,76 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
   .slide, .slide .r, .paso .tira, .tablas i, .lista9 i, .lado i, .carrusel figure, .cables path { transition-duration:.01ms !important; transition-delay:0s !important }
   .pulso { animation:none }
 }
+
+/* ---------- Orden visual: mismo sitio para rótulo y título en todas ---------- */
+.slide { justify-content:flex-start; padding:11.5vh 6vw 13vh }
+.slide.portada { justify-content:center; padding-top:9vh }
+.slide > .izq, .slide > .ancho { width:100% }
+.slide > .ancho { max-width:88vw !important }
+.rotulo { display:flex; align-items:center; gap:.7em; font-family:"Bricolage Grotesque"; font-weight:700; font-size:.92em; color:var(--quien); margin-bottom:.55em }
+.rotulo i { display:block; height:4px; width:0; border-radius:4px; background:var(--quien); transition:width .7s var(--ease) .25s }
+.activa .rotulo i { width:2.6em }
+.slide[data-quien="franco"] { --quien:var(--franco) } .slide[data-quien="jhon"] { --quien:var(--jhon) } .slide[data-quien="miguel"] { --quien:var(--miguel) }
+.kpi { height:auto } .kpi .izq { align-self:start }
+
+/* ---------- Que se note: texto más grande y con contraste, ideas resaltadas ---------- */
+:root { --suave:#cfe0ea; --tenue:#8fabc0 }
+.slide::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(90deg,rgba(8,26,46,.82) 0%,rgba(8,26,46,.55) 48%,rgba(8,26,46,0) 70%) }
+.portada::before { background:linear-gradient(90deg,rgba(8,26,46,.9) 0%,rgba(8,26,46,.5) 45%,rgba(8,26,46,0) 62%) }
+.camino p, .pasosk p, .vivo p, .cierre p, .cierre li { font-size:.96em }
+.preguntas b { font-size:1.2em } .preguntas span { font-size:.9em }
+mark { color:#fff; font-weight:700; padding:0 .12em; border-radius:.2em; background:linear-gradient(transparent 58%, rgba(44,196,165,.55) 58%) left/0 100% no-repeat; transition:background-size .8s var(--ease) 1s }
+.activa mark { background-size:100% 100% }
+
+/* ---------- Animaciones ---------- */
+h1 .w, h2 .w { display:inline-block; opacity:0; transform:translateY(.55em) rotate(3deg); filter:blur(6px); transition:opacity .45s var(--ease), transform .7s var(--ease), filter .45s; transition-delay:calc(var(--w-i) * 55ms + 250ms) }
+.activa h1 .w, .activa h2 .w { opacity:1; transform:none; filter:none }
+#franja { position:fixed; top:0; left:0; height:5px; width:100%; z-index:7; background:var(--color); transform-origin:left; transform:scaleX(0); pointer-events:none }
+.slide .panel { overflow:hidden }
+.slide .panel.cat { overflow:visible }
+.camino .panel { overflow:visible }
+.camino .panel:not(:last-child)::after { transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease) }
+.activa .camino .panel:not(:last-child)::after { transform:none; transition-delay:calc(var(--i) * 180ms + 500ms) }
+.preguntas div { border-top-color:transparent; background:linear-gradient(var(--k),var(--k)) top/0 4px no-repeat; transition:background-size .7s var(--ease), opacity .7s var(--ease), transform .9s var(--ease) }
+.activa .preguntas div { background-size:100% 4px }
+.fuente .num, .arreglos .num, .pasosk .n, .cuenta3 .num, .sello .num, .hito i { opacity:0; transform:scale(.8); transform-origin:left bottom; transition:opacity .4s var(--ease), transform .6s cubic-bezier(.34,1.56,.64,1); transition-delay:calc(var(--i,0) * 130ms + 450ms) }
+.activa .fuente .num, .activa .arreglos .num, .activa .pasosk .n, .activa .cuenta3 .num, .activa .sello .num, .activa .hito i { opacity:1; transform:none }
+.linea::before { transform:scaleX(0); transform-origin:left; transition:transform 1.2s var(--ease) .6s }
+.activa .linea::before { transform:none }
+.dims span, .piezas span, .reglas li, .campos > *, .medidas-fila div, .cadena > * { opacity:0 }
+.activa .dims span, .activa .piezas span, .activa .reglas li, .activa .campos > *, .activa .medidas-fila div, .activa .cadena > * { animation:sube .5s var(--ease) both; animation-delay:calc(var(--j,0) * 80ms + 650ms) }
+.activa .reglas li { animation-delay:calc(var(--j,0) * 450ms + 700ms) }
+.activa .cadena > * { animation-delay:calc(var(--j,0) * 260ms + 600ms) }
+@keyframes sube { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:none } }
+.slide .etl li.r { transform:translateX(-40px) } .slide.activa .etl li.r { transform:none; transition-delay:calc(var(--i) * 220ms) }
+.activa .etl .despues { animation:entra .5s var(--ease) both; animation-delay:calc(var(--i) * 220ms + 450ms) }
+@keyframes entra { from { opacity:0; transform:translateX(-18px) } to { opacity:1; transform:none } }
+.activa .union > * { animation:sube .6s var(--ease) both } .activa .union > :nth-child(1) { animation-delay:.9s } .activa .union > :nth-child(3) { animation-delay:1.4s } .activa .union > :nth-child(2) { animation:sube .6s var(--ease) 1.9s both, late 2.4s ease-in-out 2.6s infinite }
+@keyframes late { 50% { box-shadow:0 0 0 7px rgba(242,172,42,.22) } }
+.paradas .num { animation:turno 6s ease-in-out infinite; animation-delay:calc(var(--j) * 1.32s) }
+@keyframes turno { 0%,16%,100% { background:var(--noche); color:var(--miguel); transform:none } 4%,10% { background:var(--miguel); color:var(--noche); transform:scale(1.18) } }
+
+@media (prefers-reduced-motion: reduce) {
+  h1 .w, h2 .w, mark, .rotulo i, .fuente .num, .arreglos .num, .pasosk .n, .cuenta3 .num, .sello .num, .hito i, .linea::before, .preguntas div, .camino .panel::after { transition-duration:.01ms !important; transition-delay:0s !important }
+  .activa *, .paradas .num { animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important }
+}
+.linea { margin:.7em 0 .8em }
+.crudo.panel { padding:.7em 1em } .crudo dl { gap:.1em 1.1em } .piezas { margin:.2em 0 .5em }
+.etl { gap:.35em } .etl li { padding:.32em .9em }
+.columnas{display:grid;grid-template-columns:repeat(21,1fr);grid-template-rows:18vh auto;gap:.5vh .28vw;align-items:end}
+.columnas i{height:var(--h);border-radius:4px 4px 0 0;background:#4f6b88}
+.columnas i.med{background:var(--c);box-shadow:0 0 18px var(--c)}
+.columnas span{grid-column:span 5;font-size:.75em;opacity:.7}
+.columnas span:last-child{text-align:right;grid-column:17/span 5}
+.columnas b{grid-column:6/span 11;text-align:center;font-size:.85em;color:var(--c)}
+.play{width:4.2vw;aspect-ratio:1;border-radius:50%;background:var(--color);position:relative;flex:none}
+.play::after{content:"";position:absolute;inset:30% 26% 30% 36%;background:#081a2e;clip-path:polygon(0 0,100% 50%,0 100%)}
 </style>
+<link rel="stylesheet" href="visor.css">
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div id="franja" aria-hidden="true"></div>
 <div id="etiquetas" aria-hidden="true"></div>
 
 <div class="hud marca"><i></i>PRORRIDRE · data mart</div>
@@ -270,7 +336,7 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
 <nav class="hud barra" id="barra" aria-label="Diapositivas"></nav>
 <div class="hud contador" id="contador"></div>
 <div class="hud flechas"><button type="button" id="atras" aria-label="Anterior">←</button><button type="button" id="adelante" aria-label="Siguiente">→</button></div>
-<div class="hud ayuda">→ avanzar · N notas · F pantalla completa</div>
+<div class="hud ayuda">→ avanzar · C código · N notas · F pantalla completa</div>
 <div id="notas" role="note"></div>
 
 <main id="deck">
@@ -280,7 +346,7 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
   <div class="izq">
     <p class="r suave" style="font-size:1.05em;margin-bottom:1.2em">Evidencia 02 · Data mart con la metodología Kimball</p>
     <h1 class="r"><span>De la solicitud</span><span class="dos">a la compra</span></h1>
-    <p class="r bajada" style="margin-top:.9em">Cómo las obras de riego de PRORRIDRE convierten lo que piden en lo que reciben, medido con datos públicos reales.</p>
+    <p class="r bajada" style="margin-top:.9em">Cómo las obras de riego de PRORRIDRE convierten lo que <mark>piden</mark> en lo que <mark>reciben</mark>, medido con datos públicos reales.</p>
     <div class="r equipo">
       <div class="p f"><b>Franco Arela Mamani</b><span>Origen, limpieza y Kimball</span></div>
       <div class="p j"><b>Jhon Clinton Layme Maquera</b><span>Modelo estrella y carga</span></div>
@@ -288,7 +354,7 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
     </div>
     <p class="r creditos">Tópicos de Sistemas de Información II · Docente: Ing. Alodia Flores Arnao · UNA Puno, 2026</p>
   </div>
-  <template class="nota">Buenos días. Somos el equipo del data mart de PRORRIDRE. Cada cubo que ven es una solicitud real de una obra de riego: son 329. En los próximos minutos vamos a ver de dónde salen, cómo las ordenamos y qué nos dicen. Yo explico de dónde salen los datos y cómo se ordenan; Jhon, el modelo y la carga; y Miguel, los resultados.</template>
+  <template class="nota">Buenos días. Somos el equipo del data mart de PRORRIDRE. Cada cubo que ven es una solicitud real de una obra de riego: son 578. En los próximos minutos vamos a ver de dónde salen, cómo las ordenamos y qué nos dicen. Yo explico de dónde salen los datos y cómo se ordenan; Jhon, el modelo y la carga; y Miguel, los resultados.</template>
 </section>
 
 <!-- 2 · Franco -->
@@ -314,14 +380,14 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
 <section class="slide" data-quien="franco" data-escena="flujo">
   <div class="izq">
     <h2 class="r">Datos públicos, descargados de la fuente</h2>
-    <p class="r bajada" style="margin-bottom:1.2em">Nada inventado: todo sale de portales del Estado, descargado el 3 de diciembre de 2026.</p>
+    <p class="r bajada" style="margin-bottom:1.2em"><mark>Nada inventado:</mark> portales del Estado, descargados el 22 de diciembre de 2026, de 2018 a 2026.</p>
     <div class="fuentes">
-      <div class="fuente r"><span class="num">386</span><b>ítems de procesos de selección</b><span>OECE · Contrataciones Abiertas (SEACE)</span></div>
-      <div class="fuente r"><span class="num">2,860</span><b>órdenes de compra y de servicio</b><span>CONOSCE · OECE</span></div>
+      <div class="fuente r"><span class="num">644</span><b>ítems de procesos de selección</b><span>OECE · Contrataciones Abiertas (SEACE)</span></div>
+      <div class="fuente r"><span class="num">5,715</span><b>órdenes de compra y de servicio</b><span>CONOSCE · OECE</span></div>
       <div class="fuente r"><span class="num">19</span><b>proyectos de inversión</b><span>MEF · Datos Abiertos: costo, presupuesto y avance</span></div>
     </div>
   </div>
-  <template class="nota">Los datos son reales y públicos. De SEACE sacamos 386 ítems de procesos de selección; de CONOSCE, 2,860 órdenes; y del MEF, 19 proyectos con su presupuesto y avance. Las direcciones exactas están en el archivo FUENTES.md del repositorio.</template>
+  <template class="nota">Los datos son reales y públicos. De SEACE sacamos 644 ítems de procesos de selección; de CONOSCE, 5,715 órdenes; y del MEF, 19 proyectos con su presupuesto y avance. Las direcciones exactas están en el archivo FUENTES.md del repositorio.</template>
 </section>
 
 <!-- 4 · Franco -->
@@ -331,24 +397,24 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
     <div class="embudos">
       <div class="embudo">
         <h3 class="r">Procesos de selección</h3>
-        <div class="paso r" style="--i:1"><span class="num" data-cuenta="386">386</span><div class="tira" style="--w:100%"><span>ítems descargados</span></div></div>
-        <div class="paso fin r" style="--i:2"><span class="num" data-cuenta="330">330</span><div class="tira" style="--w:85.5%"><span>quedan · −56 publicados antes de 2022</span></div></div>
+        <div class="paso r" style="--i:1"><span class="num" data-cuenta="644">644</span><div class="tira" style="--w:100%"><span>ítems descargados</span></div></div>
+        <div class="paso fin r" style="--i:2"><span class="num" data-cuenta="586">586</span><div class="tira" style="--w:91%"><span>quedan · −58 publicados antes de 2018</span></div></div>
       </div>
       <div class="embudo">
         <h3 class="r">Órdenes</h3>
-        <div class="paso r" style="--i:1"><span class="num" data-cuenta="2860">2,860</span><div class="tira" style="--w:100%"><span>filas descargadas</span></div></div>
-        <div class="paso r" style="--i:2"><span class="num" data-cuenta="2859">2,859</span><div class="tira" style="--w:99.96%"><span>−1 de otra entidad</span></div></div>
-        <div class="paso fin r" style="--i:3"><span class="num" data-cuenta="2729">2,729</span><div class="tira" style="--w:95.4%"><span>quedan · −130 repetidas</span></div></div>
+        <div class="paso r" style="--i:1"><span class="num" data-cuenta="5715">5,715</span><div class="tira" style="--w:100%"><span>filas descargadas</span></div></div>
+        <div class="paso r" style="--i:2"><span class="num" data-cuenta="5449">5,449</span><div class="tira" style="--w:95.3%"><span>−266 emitidas antes de 2018</span></div></div>
+        <div class="paso fin r" style="--i:3"><span class="num" data-cuenta="5319">5,319</span><div class="tira" style="--w:93.1%"><span>quedan · −130 repetidas</span></div></div>
       </div>
     </div>
     <div class="arreglos">
-      <div class="panel r"><span class="num">333</span><span>descripciones reparadas: caracteres dañados y espacios de más</span></div>
-      <div class="panel r"><span class="num">1,425</span><span>órdenes de personas naturales con alias (324 alias)</span></div>
-      <div class="panel r"><span class="num">8 → 4</span><span>estados agrupados: aprobada, no lograda, en curso, detenida</span></div>
-      <div class="panel r"><span class="num">13</span><span>montos publicados en cero, estimados y marcados como tales</span></div>
+      <div class="panel r"><span class="num">738</span><span>descripciones reparadas: caracteres dañados y espacios de más</span></div>
+      <div class="panel r"><span class="num">2,767</span><span>órdenes de personas naturales con alias (714 alias)</span></div>
+      <div class="panel r"><span class="num">8 → 4</span><span>estados agrupados: aprobada, no lograda, en curso y excluida. “Detenida”: en curso hace más de 180 días</span></div>
+      <div class="panel r"><span class="num">8</span><span>montos publicados en cero, estimados y marcados como tales</span></div>
     </div>
   </div>
-  <template class="nota">Antes de medir, limpiamos. De 386 ítems quedan 330 porque quitamos los publicados antes de 2022. De 2,860 órdenes quedan 2,729: una era de otra entidad y 130 estaban repetidas. Además reparamos 333 descripciones, protegimos a las personas naturales con alias y agrupamos ocho estados en cuatro. Todo esto lo hace el programa etl.py.</template>
+  <template class="nota">Antes de medir, limpiamos. De 644 ítems quedan 586 porque quitamos los publicados antes de 2018. De 5,715 órdenes quedan 5,319: 266 eran de 2017 y 130 estaban repetidas. Además reparamos 738 descripciones, protegimos a las personas naturales con alias y agrupamos ocho estados en cuatro: aprobada, no lograda, en curso y excluida. Aparte, llamamos detenida a la que lleva más de 180 días en curso. Todo esto lo hace el programa etl.py.</template>
 </section>
 
 <!-- 5 · Franco -->
@@ -360,7 +426,7 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
       <div class="panel r"><span class="n">2</span><h3>Grano</h3><p>Qué es una fila: un ítem solicitado en un proceso, y una orden emitida.</p><p class="tenue" style="font-size:.8em">Dos eventos distintos: por eso hay dos tablas de hechos.</p></div>
       <div class="panel r"><span class="n">3</span><h3>Dimensiones</h3><p>El “por” de cada pregunta: por mes, por obra, por material…</p>
         <div class="dims"><span class="comp">Tiempo</span><span class="comp">Obra</span><span>Beneficiario</span><span>Material</span><span>Modalidad</span><span>Etapa</span><span>Proveedor</span><span>Tipo de orden</span><span>Categoría</span></div></div>
-      <div class="panel r"><span class="n">4</span><h3>Hechos</h3><p>Lo que se suma, se cuenta o se promedia: montos, días, aprobadas.</p><p class="tenue" style="font-size:.8em">330 solicitudes · 2,729 órdenes</p></div>
+      <div class="panel r"><span class="n">4</span><h3>Hechos</h3><p>Lo que se suma, se cuenta o se promedia: montos, días, aprobadas.</p><p class="tenue" style="font-size:.8em">586 solicitudes · 5,319 órdenes</p></div>
     </div>
   </div>
   <template class="nota">Seguimos los cuatro pasos de Kimball. Uno: el proceso de negocio. Dos: el grano, o sea qué representa cada fila; como son dos eventos distintos, salen dos tablas de hechos. Tres: nueve dimensiones; tiempo y obra, en amarillo, se comparten. Cuatro: los hechos, que son los números que se suman o se promedian.</template>
@@ -370,7 +436,7 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
 <section class="slide" data-quien="franco" data-escena="estrella">
   <div class="izq" style="max-width:min(34vw,760px)">
     <h2 class="r">Dos estrellas que se dan la mano</h2>
-    <p class="r bajada">Cada hecho en el centro, sus dimensiones alrededor. <b style="color:var(--d)">Tiempo</b> y <b style="color:var(--d)">obra</b> unen las dos: así se sigue una obra desde lo que pide hasta lo que compra.</p>
+    <p class="r bajada">Cada hecho al centro, sus <mark>dimensiones</mark> alrededor. <b style="color:var(--d)">Tiempo</b> y <b style="color:var(--d)">obra</b> unen las dos: así se sigue una obra desde lo que pide hasta lo que compra.</p>
     <div class="r fila" style="margin-top:1.2em">
       <span class="pill"><i class="pt" style="--k:var(--a)"></i>Solicitudes</span>
       <span class="pill"><i class="pt" style="--k:var(--c)"></i>Pedidos</span>
@@ -384,7 +450,6 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
 <!-- 7 · Jhon -->
 <section class="slide" data-quien="jhon" data-escena="uno">
   <div class="izq">
-    <p class="r suave">Una transacción real, de punta a punta</p>
     <h2 class="r">3,500 galones de diésel para una obra de riego</h2>
     <p class="r bajada">Proceso SIE-SIE-4-2023 · Sistema de riego Lacalaca – Callaza, en Huacullani (Chucuito).</p>
     <div class="linea r">
@@ -411,17 +476,17 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
 <section class="slide" data-quien="jhon" data-escena="uno">
   <div class="izq" style="max-width:min(52vw,1180px)">
     <h2 class="r">Lo que hace el programa con ella</h2>
-    <p class="r bajada" style="margin-bottom:.9em">El programa de limpieza (etl.py) repite estos seis pasos con cada uno de los 386 ítems.</p>
+    <p class="r bajada" style="margin-bottom:.9em"><code>etl.py</code> repite estos <mark>seis pasos</mark> con cada uno de los 644 ítems.</p>
     <ol class="etl">
       <li class="r"><b>Junta las 6 piezas</b><span class="antes">6 archivos sueltos</span><span class="despues">1 ficha</span></li>
-      <li class="r"><b>Revisa la fecha</b><span class="antes">publicado en 2023</span><span class="despues">se queda (desde 2022)</span></li>
+      <li class="r"><b>Revisa la fecha</b><span class="antes">publicado en 2023</span><span class="despues">se queda (desde 2018)</span></li>
       <li class="r"><b>Traduce el estado</b><span class="antes">CONTRATADO</span><span class="despues">aprobada</span></li>
       <li class="r"><b>Encuentra la obra</b><span class="antes">proyecto 2435576</span><span class="despues">Lacalaca – Callaza</span></li>
       <li class="r"><b>Cuenta los días</b><span class="antes">14 mar → 11 abr</span><span class="despues">28 días</span></li>
-      <li class="r"><b>Cambia textos por números de catálogo</b><span class="antes">“Subasta Inversa Electrónica”</span><span class="despues">modalidad 1</span></li>
+      <li class="r"><b>Cambia textos por números de catálogo</b><span class="antes">“Subasta Inversa Electrónica”</span><span class="despues">modalidad 2</span></li>
     </ol>
   </div>
-  <template class="nota">Esto es lo que hace el programa con esa compra, y con cada una de las 386. Primero junta las seis piezas en una ficha. Revisa que sea desde 2022. Traduce el estado de SEACE, contratado, a uno de nuestros cuatro grupos: aprobada. Con el código del proyecto encuentra la obra. Resta fechas: 28 días. Y al final cambia los textos largos por un número de catálogo, para guardarlos una sola vez.</template>
+  <template class="nota">Esto es lo que hace el programa con esa compra, y con cada una de las 586. Primero junta las seis piezas en una ficha. Revisa que sea desde 2018. Traduce el estado de SEACE, contratado, a uno de nuestros cuatro grupos: aprobada. Con el código del proyecto encuentra la obra. Resta fechas: 28 días. Y al final cambia los textos largos por un número de catálogo, para guardarlos una sola vez.</template>
 </section>
 
 <!-- 9 · Jhon -->
@@ -436,8 +501,8 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
           <span data-une="tiempo">sk_fecha_cierre</span><b data-une="tiempo">20230411</b>
           <span data-une="obra">sk_obra</span><b data-une="obra">4</b>
           <span data-une="beneficiario">sk_beneficiario</span><b data-une="beneficiario">4</b>
-          <span data-une="material">sk_material</span><b data-une="material">1</b>
-          <span data-une="modalidad">sk_modalidad</span><b data-une="modalidad">1</b>
+          <span data-une="material">sk_material</span><b data-une="material">15</b>
+          <span data-une="modalidad">sk_modalidad</span><b data-une="modalidad">2</b>
           <span data-une="etapa">sk_etapa</span><b data-une="etapa">4</b>
         </div>
         <div class="medidas-fila">
@@ -450,14 +515,14 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
         <div class="r panel cat" data-cat="tiempo"><b>Tiempo</b><span>martes 14 de marzo de 2023 · martes 11 de abril de 2023</span></div>
         <div class="r panel cat" data-cat="obra"><b>Obra 4</b><span>Sistema de riego Lacalaca – Callaza · Chucuito</span></div>
         <div class="r panel cat" data-cat="beneficiario"><b>Beneficiario 4</b><span>tipo sistema de riego · Huacullani</span></div>
-        <div class="r panel cat" data-cat="material"><b>Material 1</b><span>DIESEL B5 S-50 · combustibles · bien</span></div>
-        <div class="r panel cat" data-cat="modalidad"><b>Modalidad 1</b><span>Subasta inversa electrónica · la usan 83 filas</span></div>
+        <div class="r panel cat" data-cat="material"><b>Material 15</b><span>DIESEL B5 S-50 · combustibles · bien</span></div>
+        <div class="r panel cat" data-cat="modalidad"><b>Modalidad 2</b><span>Subasta inversa electrónica · la usan 160 filas</span></div>
         <div class="r panel cat" data-cat="etapa"><b>Etapa 4</b><span>CONTRATADO · grupo aprobada</span></div>
       </div>
     </div>
-    <p class="r bajada" style="margin-top:.7em;font-size:1.05em">Los números de abajo se suman; los de catálogo dicen “de qué”. Por eso el nombre de la modalidad se guarda una vez y no 83.</p>
+    <p class="r bajada" style="margin-top:.7em;font-size:1.05em">Las medidas <mark>se suman</mark>; las claves dicen <mark>“de qué”</mark>. El nombre de la modalidad se guarda una vez, no 160.</p>
   </div>
-  <template class="nota">Así queda guardada. Arriba, siete números que no son cantidades sino direcciones: el 4 de sk_obra apunta a la obra Lacalaca – Callaza, el 1 de sk_modalidad apunta a subasta inversa electrónica, y así. Abajo están las medidas que sí se suman: 3,500 galones, 76,825 de referencia, 65,975 adjudicados, un uno en aprobada y en cerrada, y 28 días. Esto es el modelo estrella hecho realidad.</template>
+  <template class="nota">Así queda guardada. Arriba, siete números que no son cantidades sino direcciones: el 4 de sk_obra apunta a la obra Lacalaca – Callaza, el 2 de sk_modalidad apunta a subasta inversa electrónica, y así. Abajo están las medidas que sí se suman: 3,500 galones, 76,825 de referencia, 65,975 adjudicados, un uno en aprobada y en cerrada, y 28 días. Esto es el modelo estrella hecho realidad.</template>
 </section>
 
 <!-- 10 · Jhon -->
@@ -485,13 +550,13 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
       </div>
       <div class="r panel union">
         <div class="tarjeta" style="--k:var(--a)">Solicitud · diésel<br><small>marzo 2023</small></div>
-        <div class="obra-centro">Obra 4<br><b>Lacalaca – Callaza</b><small>23 solicitudes · 31 órdenes · S/ 354,131</small></div>
+        <div class="obra-centro">Obra 4<br><b>Lacalaca – Callaza</b><small>53 solicitudes · 41 órdenes · S/ 5,701,214</small></div>
         <div class="tarjeta" style="--k:var(--c)">Orden · hormigón<br><small>noviembre 2024</small></div>
       </div>
     </div>
-    <p class="r bajada" style="margin-top:1.1em">Las dos transacciones nunca se mencionan entre sí, pero comparten la obra: ahí se dan la mano las estrellas. No siempre se puede: 1,576 órdenes no dicen a qué obra van.</p>
+    <p class="r bajada" style="margin-top:1.1em">No se mencionan entre sí, pero <mark>comparten la obra</mark>: ahí se unen las estrellas. Ojo: 3,965 órdenes no dicen a qué obra van.</p>
   </div>
-  <template class="nota">La otra estrella son las órdenes. Esta es real: hormigón por 21,675 soles en noviembre de 2024. El programa lee la palabra hormigón y la clasifica como agregados; lee meta 1 y descubre que esa meta, en 2024, era la obra Lacalaca – Callaza. Es la misma obra del diésel. Por eso podemos decir que esa obra tiene 23 solicitudes y 31 órdenes. Ojo: en 1,576 órdenes no se puede saber la obra, y lo decimos.</template>
+  <template class="nota">La otra estrella son las órdenes. Esta es real: hormigón por 21,675 soles en noviembre de 2024. El programa lee la palabra hormigón y la clasifica como agregados; lee meta 1 y descubre que esa meta, en 2024, era la obra Lacalaca – Callaza. Es la misma obra del diésel. Por eso podemos decir que esa obra tiene 53 solicitudes y 41 órdenes. Ojo: en 3,965 órdenes no se puede saber la obra, y lo decimos.</template>
 </section>
 
 <!-- 11 · Jhon -->
@@ -500,47 +565,47 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
     <h2 class="r">Cargado y verificado en PostgreSQL</h2>
     <div class="carga">
       <div class="panel r">
-        <h3 style="margin-bottom:.6em">11 tablas · 5,703 filas</h3>
+        <h3 style="margin-bottom:.6em">11 tablas · 11,090 filas</h3>
         <div class="tablas" id="tablas"></div>
       </div>
       <div class="sellos">
         <div class="sello r"><span class="num">0</span><b>claves sin dimensión</b><span>Cada hecho apunta a una dimensión que existe; PostgreSQL rechaza lo contrario.</span></div>
-        <div class="sello r"><span class="num">0</span><b>diferencias en las 14 estimaciones</b><span>SQL vuelve a calcular cada monto estimado y coincide con el del ETL.</span></div>
+        <div class="sello r"><span class="num">0</span><b>diferencias en las 8 estimaciones</b><span>SQL vuelve a calcular cada monto estimado y coincide con el del ETL.</span></div>
         <div class="sello r"><span class="num">3</span><b>KPI iguales en todas partes</b><span>Mismo valor en SQL, en los archivos y en el sistema.</span></div>
       </div>
     </div>
   </div>
-  <template class="nota">Cargamos todo en PostgreSQL 17: once tablas, nueve dimensiones y dos de hechos, con 5,703 filas. La base tiene reglas: no deja guardar un hecho que apunte a una dimensión inexistente. Además, una consulta SQL recalcula las 14 estimaciones y no hay ninguna diferencia. Los tres KPI dan lo mismo en SQL, en los archivos y en el sistema.</template>
+  <template class="nota">Cargamos todo en PostgreSQL 17: once tablas, nueve dimensiones y dos de hechos, con 11,090 filas. La base tiene reglas: no deja guardar un hecho que apunte a una dimensión inexistente. Además, una consulta SQL recalcula las 8 estimaciones y no hay ninguna diferencia. Los tres KPI dan lo mismo en SQL, en los archivos y en el sistema.</template>
 </section>
 
 <!-- 12 · Jhon -->
 <section class="slide" data-quien="jhon" data-escena="reposo">
   <div class="ancho">
     <h2 class="r">Lo comprobamos en vivo</h2>
-    <p class="r bajada">El código está en el repositorio. Abrimos estos archivos en VS Code.</p>
+    <p class="r bajada">Estos <mark>cuatro archivos</mark> se abren aquí mismo, con el botón <mark>Ver código</mark>.</p>
     <div class="vivo">
       <div class="panel r"><code>datamart/sql/01_ddl.sql</code><p>Crea las tablas: claves <code>sk_</code>, llaves foráneas y el comentario <code>-- Grano:</code>.</p></div>
       <div class="panel r"><code>datamart/etl.py</code><p>Limpia y transforma. Se puede correr: <code>python -X utf8 etl.py</code></p></div>
-      <div class="panel r"><code>datamart/salida/</code><p>El resultado: un archivo por tabla, 330 y 2,729 filas de hechos.</p></div>
+      <div class="panel r"><code>datamart/salida/</code><p>El resultado: un archivo por tabla, 586 y 5,319 filas de hechos.</p></div>
       <div class="panel r"><code>datamart/sql/03_kpis.sql</code><p>Cada KPI es una consulta sobre los hechos. La salida de PostgreSQL está en <code>entrega/evidencia/</code>.</p></div>
     </div>
   </div>
-  <template class="nota">Aquí cambiamos a VS Code. Abrimos el DDL para ver las tablas y el grano, el etl.py que limpia, la carpeta salida con el resultado, y las consultas de los KPI. Si hay tiempo, corremos el etl.py en la terminal. Luego volvemos a la presentación.</template>
+  <template class="nota">No hace falta salir de la presentación: con el botón Ver código abrimos el DDL para ver las tablas y el grano, el etl.py que limpia, la carpeta salida con el resultado, y las consultas de los KPI. Si hay tiempo, corremos el etl.py en la terminal. Luego volvemos a la presentación.</template>
 </section>
 
 <!-- 13 · Jhon -->
 <section class="slide" data-quien="jhon" data-escena="waffleuno">
   <div class="kpi"><div class="izq">
-    <h2 class="r">329 solicitudes,<br>un cubo cada una</h2>
+    <h2 class="r">578 solicitudes,<br>un cubo cada una</h2>
     <div class="dato">
-      <div class="r"><b style="color:var(--a)" data-cuenta="235">235</b><span>aprobadas</span></div>
-      <div class="r"><b style="color:var(--p)" data-cuenta="80">80</b><span>no logradas</span></div>
-      <div class="r"><b style="color:var(--c)">9</b><span>en curso</span></div>
-      <div class="r"><b style="color:var(--d)">5</b><span>detenidas</span></div>
+      <div class="r"><b style="color:var(--a)" data-cuenta="437">437</b><span>aprobadas</span></div>
+      <div class="r"><b style="color:var(--p)" data-cuenta="131">131</b><span>no logradas</span></div>
+      <div class="r"><b style="color:var(--c)">4</b><span>en curso</span></div>
+      <div class="r"><b style="color:var(--d)">6</b><span>detenidas</span></div>
     </div>
-    <p class="r bajada">De 2022 a octubre de 2026. Una solicitud más no tiene estado identificable y queda fuera. El cubo blanco, adelante, es nuestro diésel.</p>
+    <p class="r bajada">De 2018 a diciembre de 2026. Otras 8 no tienen estado identificable y quedan fuera. El cubo blanco, adelante, es nuestro diésel.</p>
   </div></div>
-  <template class="nota">Así se ven las 329 solicitudes. Verde, las 235 aprobadas. Rojo, las 80 que no se lograron. Azul, las 9 que siguen en curso. Amarillo, 5 detenidas hace más de 180 días. El cubo blanco es nuestro diésel: una de las 235 aprobadas. Miguel nos explica cómo cuenta cada una.</template>
+  <template class="nota">Así se ven las 578 solicitudes. Verde, las 437 aprobadas. Rojo, las 131 que no se lograron. Azul, las 4 que siguen en curso. Amarillo, 6 detenidas hace más de 180 días. El cubo blanco es nuestro diésel: una de las 437 aprobadas. Miguel nos explica cómo cuenta cada una.</template>
 </section>
 
 <!-- 14 · Miguel -->
@@ -549,76 +614,76 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
     <h2 class="r">Cómo cuenta nuestro diésel en cada KPI</h2>
     <div class="cuenta3">
       <div class="r panel" style="--k:var(--c)"><span class="num">0</span><h3>KPI 1 · dinero por aprobarse</h3><p>No entra: ya se cerró. El KPI 1 solo mira lo que sigue en curso.</p></div>
-      <div class="r panel" style="--k:var(--a)"><span class="num">+1</span><h3>KPI 2 · conversión</h3><p>Suma 1 a las aprobadas y 1 a las cerradas: es una de las 235 de 315.</p></div>
-      <div class="r panel" style="--k:var(--d)"><span class="num">28</span><h3>KPI 3 · días</h3><p>Aporta 28 días al promedio. Fue más rápida que la mitad (mediana 36).</p></div>
+      <div class="r panel" style="--k:var(--a)"><span class="num">+1</span><h3>KPI 2 · conversión</h3><p>Suma 1 a las aprobadas y 1 a las cerradas: es una de las 437 de 568.</p></div>
+      <div class="r panel" style="--k:var(--d)"><span class="num">28</span><h3>KPI 3 · días</h3><p>Aporta 28 días al promedio. Fue más rápida que la mitad (mediana 34).</p></div>
     </div>
-    <p class="r bajada" style="margin-top:1.1em">Nadie cuenta a mano: cada KPI suma 329 filas como esta.</p>
+    <p class="r bajada" style="margin-top:1.1em">Nadie cuenta a mano: cada KPI <mark>suma 578 filas</mark> como esta.</p>
   </div>
-  <template class="nota">Gracias, Jhon. Antes de los KPI, veamos qué hace nuestro diésel en cada uno. En el primero no entra, porque ya se cerró. En el segundo suma uno a las aprobadas y uno a las cerradas. En el tercero aporta sus 28 días al promedio. Cada KPI es solo eso: sumar 329 filas como esta.</template>
+  <template class="nota">Gracias, Jhon. Antes de los KPI, veamos qué hace nuestro diésel en cada uno. En el primero no entra, porque ya se cerró. En el segundo suma uno a las aprobadas y uno a las cerradas. En el tercero aporta sus 28 días al promedio. Cada KPI es solo eso: sumar 578 filas como esta.</template>
 </section>
 
 <!-- 15 · Miguel -->
 <section class="slide" data-quien="miguel" data-escena="abiertas">
   <div class="kpi"><div class="izq">
     <p class="r suave">KPI 1 · ¿Cuánto dinero está por aprobarse?</p>
-    <div class="r cifra" style="color:var(--c);margin:.12em 0 .1em;font-size:clamp(44px,4.6vw,110px);white-space:nowrap">S/ <span data-cuenta="1455479.52" data-dec="2">1,455,479.52</span></div>
-    <p class="r suave">esperados de S/ 2,028,701.00 en 9 solicitudes en curso</p>
+    <div class="r cifra" style="color:var(--c);margin:.12em 0 .1em;font-size:clamp(44px,4.6vw,110px);white-space:nowrap">S/ <span data-cuenta="349942.78" data-dec="2">349,942.78</span></div>
+    <p class="r suave">esperados de S/ 467,835.00 en 4 solicitudes en curso</p>
     <div class="lista9" id="lista9"></div>
-    <p class="r"><span class="formula">Σ monto × probabilidad &nbsp;·&nbsp; bienes 78.4 % · servicios 67.6 %</span></p>
-    <p class="r aviso" style="margin-top:.9em"><b>Estimado.</b> SEACE publicó 8 de esos montos en cero; los calculamos con compras parecidas. Probado en 222 procesos, el error típico es 35 %: sirve como orientación. Las 5 detenidas (S/ 943,912.50) van aparte. El caso más grande, a continuación.</p>
+    <p class="r"><span class="formula">Σ monto × probabilidad &nbsp;·&nbsp; bienes 79.8 % · servicios 72.7 %</span></p>
+    <p class="r aviso" style="margin-top:.9em"><b>Estimado.</b> SEACE publicó 3 de esos montos en cero; los calculamos con compras parecidas. Probado en 416 procesos, el error típico es 29 %: sirve como orientación. Las 6 detenidas (S/ 1,115,771.08) van aparte. El caso más grande, a continuación.</p>
   </div></div>
-  <template class="nota">Primer KPI. Hay 9 solicitudes en curso por 2 millones de soles. Cada una se multiplica por su probabilidad de aprobarse, que sale del historial: 78 por ciento para bienes y 68 para servicios. Resultado: un millón 455 mil soles esperados. Ojo: 8 montos son estimados porque SEACE los publicó en cero, y el error típico del método es 35 por ciento. Las 5 detenidas no se suman.</template>
+  <template class="nota">Primer KPI. Hay 4 solicitudes en curso por 468 mil soles. Cada una se multiplica por su probabilidad de aprobarse, que sale del historial: 80 por ciento para bienes y 73 para servicios. Resultado: 350 mil soles esperados. Ojo: 3 montos son estimados porque SEACE los publicó en cero, y el error típico del método es 29 por ciento. Las 6 detenidas no se suman.</template>
 </section>
 
 <!-- 16 · Miguel -->
 <section class="slide" data-quien="miguel" data-escena="reposo">
   <div class="ancho" style="width:88vw">
-    <h2 class="r compacto">Cuando SEACE publica cero: el sistema fotovoltaico</h2>
+    <h2 class="r compacto">Cuando SEACE publica cero: el mantenimiento de un rodillo</h2>
     <div class="estima">
       <div>
         <div class="cadena r">
           <div><small>publicado</small><b>S/ 0</b></div><i>→</i>
-          <div><small>mediana de 7 compras parecidas</small><b>S/ 627,735</b></div><i>→</i>
-          <div><small>× 78.43 % (bienes que se aprueban)</small><b style="color:var(--c)">S/ 492,341.18</b></div>
+          <div><small>mediana de 21 compras parecidas</small><b>S/ 191,700</b></div><i>→</i>
+          <div><small>× 72.73 % (servicios que se aprueban)</small><b style="color:var(--c)">S/ 139,418.18</b></div>
         </div>
-        <p class="r suave" style="margin:.8em 0 .5em">No hay al menos 3 compras de paneles solares. El programa baja al nivel más general: bienes adjudicados por licitación pública, con monto global.</p>
+        <p class="r suave" style="margin:.8em 0 .5em">No hay al menos 3 mantenimientos de rodillo. El programa sube un nivel: servicios de maquinaria y transporte, misma modalidad, con monto global.</p>
         <div class="lado siete" id="siete"></div>
-        <p class="r aviso" style="margin-top:.9em">Compara un panel solar con tubos y válvulas: por eso el monto se marca como estimado y es orientativo. Aun así, es un tercio del KPI 1.</p>
+        <p class="r aviso" style="margin-top:.9em">Compara un mantenimiento con alquileres de maquinaria: por eso el monto se marca como estimado y es orientativo. Aun así, es un 40 % del KPI 1.</p>
       </div>
       <figure class="r captura"><img src="img/sol_foto.jpg" alt="Detalle de la solicitud en el sistema"><figcaption>La misma solicitud en el sistema, con su explicación.</figcaption></figure>
     </div>
   </div>
-  <template class="nota">Este es el caso más grande del KPI 1. El sistema fotovoltaico se publicó con monto cero. Como la entidad nunca compró paneles solares, el programa busca compras parecidas: bienes adjudicados por licitación pública. Encuentra siete y toma la del medio: 627,735 soles. Lo multiplica por 78 por ciento, que es cuánto se aprueban los bienes. Da 492 mil soles, un tercio del KPI 1. Como ven, compara un panel con tubos y válvulas; por eso lo marcamos como estimado.</template>
+  <template class="nota">Este es el caso más grande del KPI 1. El mantenimiento de un rodillo vibratorio se publicó con monto cero. Como no hay suficientes mantenimientos iguales, el programa busca compras parecidas: servicios de maquinaria de la misma modalidad. Encuentra 21 y toma la del medio: 191,700 soles. La multiplica por 73 por ciento, que es cuánto se aprueban los servicios. Da 139 mil soles. Como ven, compara un mantenimiento con alquileres; por eso lo marcamos como estimado.</template>
 </section>
 
 <!-- 17 · Miguel -->
 <section class="slide" data-quien="miguel" data-escena="anio">
   <div class="kpi"><div class="izq">
     <p class="r suave">KPI 2 · ¿Cuántas solicitudes se logran?</p>
-    <div class="r cifra" style="color:var(--a);margin:.12em 0 .1em"><span data-cuenta="74.6" data-dec="1">74.6</span><small>%</small></div>
-    <p class="r suave">235 aprobadas de 315 cerradas. Tres de cada cuatro.</p>
+    <div class="r cifra" style="color:var(--a);margin:.12em 0 .1em"><span data-cuenta="76.9" data-dec="1">76.9</span><small>%</small></div>
+    <p class="r suave">437 aprobadas de 568 cerradas. <mark>Tres de cada cuatro.</mark></p>
     <p class="r"><span class="formula" style="margin-top:.8em">aprobadas ÷ cerradas</span></p>
-    <p class="r" style="margin-top:1em"><b>Mejora cada año:</b> de 58 % en 2022 a 80 % en 2026.</p>
+    <p class="r" style="margin-top:1em"><b>Por año:</b> entre 60 % (2018) y 95 % (2020); 2026 va en 79 %.</p>
     <div class="lado" id="ladoCat"></div>
-    <p class="r tenue" style="margin-top:.7em;font-size:.82em">Donde más se pierde: proyectos de comunidades (36 de las 80 pérdidas).</p>
+    <p class="r tenue" style="margin-top:.7em;font-size:.82em">Donde más se pierde: proyectos de comunidades (42 de las 131 pérdidas).</p>
   </div></div>
-  <template class="nota">Segundo KPI: 74.6 por ciento. De 315 solicitudes que ya terminaron, 235 se aprobaron. Cada columna es un año: el verde abajo son las aprobadas y el rojo arriba las que no. La tasa sube de 58 por ciento en 2022 a 80 en 2026. Por material, acero y cemento casi siempre se logran; combustibles, menos de la mitad.</template>
+  <template class="nota">Segundo KPI: 76.9 por ciento. De 568 solicitudes que ya terminaron, 437 se aprobaron. Cada columna es un año: el verde abajo son las aprobadas y el rojo arriba las que no. El año más bajo es 2018, con 60 por ciento, y el más alto 2020, con 95. Por material, acero y cemento casi siempre se logran; combustibles, 6 de cada 10.</template>
 </section>
 
 <!-- 18 · Miguel -->
 <section class="slide" data-quien="miguel" data-escena="dias">
   <div class="kpi"><div class="izq">
     <p class="r suave">KPI 3 · ¿Cuánto tardan en lograrse?</p>
-    <div class="r cifra" style="color:var(--d);margin:.12em 0 .1em"><span data-cuenta="42.8" data-dec="1">42.8</span><small>días</small></div>
-    <p class="r suave">en promedio, de la publicación a la firma del contrato · 218 contratos</p>
+    <div class="r cifra" style="color:var(--d);margin:.12em 0 .1em"><span data-cuenta="38.8" data-dec="1">38.8</span><small>días</small></div>
+    <p class="r suave">en promedio, <mark>de la publicación a la firma</mark> · 377 contratos</p>
     <div class="dato" style="margin-top:1em">
-      <div class="r"><b>36 días</b><span>la mitad se firma antes</span></div>
-      <div class="r"><b style="color:var(--a)">6 de cada 10</b><span>entre 21 y 50 días</span></div>
+      <div class="r"><b>34 días</b><span>la mitad se firma antes</span></div>
+      <div class="r"><b style="color:var(--a)">2 de cada 3</b><span>entre 21 y 50 días</span></div>
     </div>
     <p class="r"><span class="formula">promedio de días_ciclo</span></p>
     <div class="lado" id="ladoMod"></div>
   </div></div>
-  <template class="nota">Tercer KPI: 42.8 días en promedio desde que se publica hasta que se firma el contrato. La mediana es 36. Cada columna agrupa contratos por días; las verdes, de 21 a 50 días, juntan a 6 de cada 10. Depende mucho de la modalidad: una comparación de precios tarda unos 20 días; una licitación pública, casi 90.</template>
+  <template class="nota">Tercer KPI: 38.8 días en promedio desde que se publica hasta que se firma el contrato. La mediana es 34. Cada columna agrupa contratos por días; las verdes, de 21 a 50 días, juntan a 2 de cada 3. Depende mucho de la modalidad: una comparación de precios tarda unos 19 días; una licitación pública, unos 79.</template>
 </section>
 
 <!-- 19 · Miguel -->
@@ -628,19 +693,19 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
     <div class="viaje r" id="viaje">
       <div class="via"><i class="pulso"></i></div>
       <div class="paradas">
-        <div><span class="num">1</span><b>Tocas “74.6 %”</b><p>en el navegador</p></div>
+        <div><span class="num">1</span><b>Tocas “76.9 %”</b><p>en el navegador</p></div>
         <div><span class="num">2</span><b>El navegador pregunta</b><p>al servidor por la conversión</p></div>
         <div><span class="num">3</span><b>El servidor ya tiene el data mart</b><p>las 11 tablas, cargadas en memoria con la primera consulta</p></div>
-        <div><span class="num">4</span><b>Une y suma</b><p>cada solicitud con su material, beneficiario y obra: 235 ÷ 315</p></div>
+        <div><span class="num">4</span><b>Une y suma</b><p>cada solicitud con su material, beneficiario y obra: 437 ÷ 568</p></div>
         <div><span class="num">5</span><b>Responde solo números</b><p>y el navegador dibuja las barras</p></div>
       </div>
     </div>
     <div class="dos-col">
-      <p class="r bajada">Es la misma cuenta que hace PostgreSQL. Por eso el 74.6 % sale igual en la base, en los archivos y en la pantalla.</p>
+      <p class="r bajada">Es la cuenta de PostgreSQL: el <mark>76.9 % sale igual</mark> en la base, los archivos y la pantalla.</p>
       <p class="r bajada">Si se elige un año o una provincia, se repite el viaje con ese filtro: la respuesta cambia, la regla no.</p>
     </div>
   </div>
-  <template class="nota">¿Qué pasa por dentro cuando alguien toca un KPI? El navegador le pregunta al servidor. El servidor ya tiene cargadas las once tablas del data mart; une cada solicitud con su material, beneficiario y obra, y suma: 235 aprobadas entre 315 cerradas. Devuelve solo los números y el navegador dibuja. Si elijo un año, hace el mismo viaje con ese filtro.</template>
+  <template class="nota">¿Qué pasa por dentro cuando alguien toca un KPI? El navegador le pregunta al servidor. El servidor ya tiene cargadas las once tablas del data mart; une cada solicitud con su material, beneficiario y obra, y suma: 437 aprobadas entre 568 cerradas. Devuelve solo los números y el navegador dibuja. Si elijo un año, hace el mismo viaje con ese filtro.</template>
 </section>
 
 <!-- 20 · Miguel -->
@@ -649,7 +714,7 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
     <h2 class="r" style="margin-bottom:.2em">El sistema que lo muestra</h2>
     <p class="r suave">Aplicación web conectada al data mart. Toca una tarjeta para verla al frente.</p>
     <div class="carrusel r" id="carrusel">
-      <figure><img src="img/resumen.jpg" alt="Resumen con los tres KPI y las 329 solicitudes"><figcaption>Resumen: los tres KPI y las 329 solicitudes</figcaption></figure>
+      <figure><img src="img/resumen.jpg" alt="Resumen con los tres KPI y las 578 solicitudes"><figcaption>Resumen: los tres KPI y las 578 solicitudes</figcaption></figure>
       <figure><img src="img/kpi_pipeline.jpg" alt="Detalle del KPI 1"><figcaption>KPI 1 al detalle: por material y por mes de cierre</figcaption></figure>
       <figure><img src="img/kpi_conversion.jpg" alt="Detalle del KPI 2"><figcaption>KPI 2 por provincia, material, beneficiario y año</figcaption></figure>
       <figure><img src="img/kpi_ciclo.jpg" alt="Detalle del KPI 3"><figcaption>KPI 3: contratos según días y por obra</figcaption></figure>
@@ -662,6 +727,15 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
   <template class="nota">Todo esto se ve en el sistema. El resumen muestra los tres KPI; al tocar uno se abre su detalle. También hay una vista por obra y un informe para imprimir. Si quieren, lo abrimos en vivo en 127.0.0.1:8000.</template>
 </section>
 
+<!-- Recordatorio: demo -->
+<section class="slide" data-quien="miguel" data-escena="final">
+<div class="ancho" style="max-width:60vw">
+<h2 class="r">Ahora, véanlo funcionar</h2>
+<p class="r bajada" style="margin:.6em 0 1.2em">El equipo les mostrará cómo llega <mark>información nueva</mark> al sistema y cómo se actualizan los indicadores.</p>
+<div class="r" style="display:flex;align-items:center;gap:1.2vw"><span class="play" aria-hidden="true"></span><b style="font-size:1.3em">Video demostración</b></div>
+</div>
+<template class="nota">Recordatorio: aquí abrimos el video de la demostración, que va en un archivo aparte.</template>
+</section>
 <!-- 21 · Miguel -->
 <section class="slide" data-quien="miguel" data-escena="final">
   <div class="ancho" style="max-width:60vw">
@@ -669,15 +743,15 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
     <div class="cierre">
       <div class="panel r" style="--k:var(--a)"><h3>Real</h3><p>Procesos, estados, fechas, montos referenciales y adjudicados, órdenes, proveedores y obras.</p></div>
       <div class="panel r" style="--k:var(--c)"><h3>Derivado</h3><p>Tipo de beneficiario, categorías, la obra de cada orden, la probabilidad y las fechas de cierre estimadas.</p></div>
-      <div class="panel r" style="--k:var(--d)"><h3>Estimado</h3><p>Solo los montos de 13 solicitudes abiertas que SEACE publica en cero. Están marcados.</p></div>
+      <div class="panel r" style="--k:var(--d)"><h3>Estimado</h3><p>Solo los montos de 8 solicitudes abiertas que SEACE publica en cero. Están marcados.</p></div>
     </div>
     <div class="r panel" style="margin-top:1.1vw">
       <h3>Siguiente paso</h3>
-      <p class="suave" style="font-size:.9em">Registrar en el sistema cada solicitud con su responsable, su monto previsto y la orden que la atiende. Hoy ninguna clave pública une una solicitud con sus órdenes, y 1,576 órdenes no dicen a qué obra van.</p>
+      <p class="suave" style="font-size:.9em">Registrar en el sistema cada solicitud con su responsable, su monto previsto y la orden que la atiende. Hoy ninguna clave pública une una solicitud con sus órdenes, y 3,965 órdenes no dicen a qué obra van.</p>
     </div>
-    <div class="r gracias"><b>Gracias. ¿Preguntas?</b><span class="suave">Código y datos: github.com/Abondanshieri/Proyecto-Topicos (privado, por invitación)</span></div>
+    <div class="r gracias"><b>Gracias. ¿Preguntas?</b><span class="suave">Código: github.com/Abondanshieri/Proyecto-Topicos</span></div>
   </div>
-  <template class="nota">Cerramos con honestidad: casi todo es real; algunas cosas se derivan con reglas; y solo 13 montos son estimados. Lo que falta para decidir mejor es que el sistema registre qué orden atiende cada solicitud. Gracias, ¿preguntas?</template>
+  <template class="nota">Cerramos con honestidad: casi todo es real; algunas cosas se derivan con reglas; y solo 8 montos son estimados. Lo que falta para decidir mejor es que el sistema registre qué orden atiende cada solicitud. Gracias, ¿preguntas?</template>
 </section>
 
 </main>
@@ -685,31 +759,33 @@ h2.compacto { font-size:clamp(30px,3vw,70px); margin-bottom:.4em }
 <script src="vendor/three.min.js"></script>
 <script>
 "use strict";
-const DATOS = "a32,a33,a20,a42,a44,d0-,p4-,a44,a44,a41,a41,p4-,a43,a44,a44,p4-,a41,a42,a41,a43,p3-,a48,a43,a32,p2-,p2-,a22,p2-,p2-,a42,p4-,p4-,a42,p4-,p4-,a42,a44,p4-,a43,p4-,a34,a22,p2-,a21,p4-,p4-,a4-,a41,a42,a44,p4-,p4-,p4-,a43,a43,a45,a47,a44,a42,a41,a43,a44,a32,a33,a23,a21,a22,a46,p4-,p4-,a43,a43,a43,p3-,a45,a43,a53,p5-,a56,p5-,p5-,a5-,p5-,p5-,a55,a54,a52,a51,p5-,a52,p5-,a54,d0-,a53,a53,d0-,a53,a56,a53,a58,a51,a54,a56,a47,a53,a56,a56,a57,a32,a31,a34,a48,p3-,p3-,a30,p5-,a52,p5-,a52,a56,a58,p5-,a56,a55,a55,a53,a53,a52,p5-,a52,a54,a54,a55,a52,a54,a53,p5-,a54,p5-,p5-,a53,p5-,a53,a53,a56,a54,a52,a55,p4-,a56,a56,a57,a44,a34,a34,p3-,p3-,a33,a32,a31,a52,a52,a52,p5-,a53,a55,a54,p5-,a53,a53,a57,p5-,p5-,p5-,a55,p5-,p5-,p5-,a53,a54,a43,a43,a56,p3-,p3-,a33,p3-,p3-,a33,a51,a53,a56,a58,a55,p5-,a58,p5-,p5-,a51,a56,a58,a51,a51,a51,a58,a55,a52,a52,p5-,a54,p5-,d0-,a53,a34,a44,a44,a56,a56,a35,a31,p5-,a51,a53,a52,a51,a51,p6-,a62,d0-,a63,a62,a62,a62,a63,a62,a6-,c0-,a63,p6-,a64,a63,a62,p6-,p6-,a61,p6-,a53,a58,a55,a44,a40,a65,a64,p4-,a6-,c0-,a63,a63,p6-,a6-,p6-,a62,c0-,a6-,p6-,a65,a64,a64,a6-,a6-,a62,a62,a54,a6-,a6-,a6-,p6-,a65,a62,a63,p6-,p6-,c0-,a6-,a62,a6-,a6-,a62,a67,a61,p6-,a62,a53,a53,a41,p4-,a43,a43,a47,p3-,a43,a64,p4-,a62,c0-,c0-,a66,a62,a6-,c0-,p6-,c0-,a6-,a6-,c0-,a61,a66,p6-,a64,a64,a62,a64,a53,a47,a41,a41,p5-,a43,a44".split(",");
+const DATOS = "a52,p0-,p0-,a04,p0-,a03,a03,a04,p0-,a03,a00,a13,a16,p1-,a2-,a10,p1-,a13,a14,a2-,p1-,a2-,a10,a12,a13,a12,a13,p1-,a13,a12,a13,a2-,a2-,a2-,p1-,a12,a10,a2-,a2-,a2-,a2-,a21,a2-,a23,a22,a21,a20,a33,p2-,a2-,a2-,a2-,a2-,a2-,a2-,a2-,a2-,a2-,a25,a2-,a21,a21,a20,a2-,a2-,a21,p2-,a2-,a2-,a2-,a2-,a2-,a2-,a20,a2-,a2-,p2-,a2-,a2-,a2-,a2-,a2-,a2-,a2-,a23,a2-,a20,a2-,a2-,a36,a2-,a2-,a2-,a31,p3-,a32,p3-,p3-,a34,p3-,a33,a33,a33,p3-,a32,p3-,a33,a33,a32,p3-,a32,p3-,a32,a33,a32,a31,a33,p3-,a33,a32,a35,a33,a32,a30,a34,a33,a32,a33,a34,a31,a31,a32,a32,a33,a30,a41,a45,p4-,p4-,a45,a48,a41,a43,a44,a43,a42,a43,p4-,p4-,p4-,a42,a43,p4-,a43,p4-,a41,a43,a43,a41,a41,p4-,a44,a44,p4-,a43,a44,a43,a43,a43,a43,a42,a42,p4-,a44,a43,a43,a42,a42,a43,a42,p4-,a52,a51,a58,a53,a56,d0-,p5-,a53,a53,a52,a53,a50,a54,a52,a51,p5-,p5-,p5-,a52,a54,a52,a55,a51,p5-,p5-,a52,p5-,p5-,a56,a52,a51,a53,a52,a53,p5-,a50,a52,p5-,p5-,a56,a53,a40,a62,a64,d0-,p6-,a64,a64,a61,a61,p6-,a63,a64,a64,p6-,a61,a62,a61,a63,p5-,a68,a63,a52,p4-,p4-,a42,p4-,p4-,a62,p6-,p6-,a62,p6-,p6-,a62,a64,p6-,a63,p6-,a54,a42,p4-,a41,p6-,p6-,a6-,a61,a62,a64,p6-,p6-,p6-,a63,a63,a65,a67,a64,a62,a61,a63,a64,a52,a53,a43,a41,a42,a66,p6-,p6-,a63,a63,a63,p5-,a65,a63,a73,p7-,a76,p7-,p7-,a7-,p7-,p7-,a75,a74,a72,a71,p7-,a72,p7-,a74,d0-,a73,a73,d0-,a73,a76,a73,a78,a71,a74,a76,a67,a73,a76,a76,a77,a52,a51,a54,a68,p5-,p5-,a50,p7-,a72,p7-,a72,a76,a78,p7-,a76,a75,a75,a73,a73,a72,p7-,a72,a74,a74,a75,a72,a74,a73,p7-,a74,p7-,p7-,a73,p7-,a73,a73,a76,a74,a72,a75,p6-,a76,a76,a77,a64,a54,a54,p5-,p5-,a53,a52,a51,a72,a72,a72,p7-,a73,a75,a74,p7-,a73,a73,a77,p7-,p7-,p7-,a75,p7-,p7-,p7-,a73,a74,a63,a63,a76,p5-,p5-,a53,p5-,p5-,a53,a71,a73,a76,a78,a75,p7-,a78,p7-,p7-,a71,a76,a78,a71,a71,a71,a78,a75,a72,a72,p7-,a74,p7-,d0-,a73,a54,a64,a64,a76,a76,a55,a51,p7-,a71,a73,a72,a71,a71,a73,a78,a75,a64,a60,a85,a84,p6-,a74,a8-,a73,a73,a61,p6-,a63,a63,a67,p5-,a63,a84,p6-,a73,a67,a61,a61,p7-,a63,a64,p8-,a86,a85,a82,p8-,d0-,a84,a84,p8-,a82,a82,a82,a81,a87,a85,a84,a8-,a8-,a86,a84,p8-,p8-,a81,a84,a82,a81,p8-,a82,p8-,p8-,a86,a84,a83,a82,a83,a83,a84,p8-,a83,a83,a82,a82,a82,a82,a83,a82,a82,a87,a87,p8-,a82,a83,a86,p8-,a85,a83,a8-,a8-,a8-,a82,p8-,a82,a8-,p8-,p8-,p8-,p8-,c0-,a84,a8-,p8-,p8-,p8-,a82,a8-,a82,a83,a82,a85,a83,a82,a82,a82,a82,a8-,a82,a82,a8-,a83,a83,a82,a82,p8-,c0-,a84,a82,c0-,a8-,a8-,p8-,a8-,p8-,a82,c0-".split(",");
 const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const slides = [...document.querySelectorAll(".slide")];
 const COL = { a:"#2cc4a5", p:"#e0527f", c:"#7c8cff", d:"#f2ac2a", apagado:"#22364f" };
 const fmt = (n, d = 0) => n.toLocaleString("en-US", { minimumFractionDigits:d, maximumFractionDigits:d });
 
 /* ---------- Contenido generado ---------- */
-const TABLAS = [["dim_tiempo",1827],["dim_proveedor",580],["dim_material",139],["dim_beneficiario",25],["dim_obra",25],["dim_categoria",15],["dim_tipo_orden",13],["dim_modalidad",11],["dim_etapa",9],["fact_pedido",2729],["fact_oportunidad",330]];
+const TABLAS = [["dim_tiempo",3653],["dim_proveedor",1226],["dim_material",196],["dim_beneficiario",25],["dim_obra",25],["dim_categoria",15],["dim_tipo_orden",25],["dim_modalidad",11],["dim_etapa",9],["fact_pedido",5319],["fact_oportunidad",586]];
 document.getElementById("tablas").innerHTML = TABLAS.map(([t, n], i) =>
-  `<div style="--i:${i};--w:${(Math.log10(n) / Math.log10(2729) * 100).toFixed(1)}%;--k:${t.startsWith("fact") ? "var(--a)" : "var(--c)"}"><code>${t}</code><i></i><em>${fmt(n)}</em></div>`).join("") +
+  `<div style="--i:${i};--w:${(Math.log10(n) / Math.log10(5319) * 100).toFixed(1)}%;--k:${t.startsWith("fact") ? "var(--a)" : "var(--c)"}"><code>${t}</code><i></i><em>${fmt(n)}</em></div>`).join("") +
   `<p class="tenue" style="font-size:.72em;margin-top:.4em">Escala logarítmica, para que se vean las tablas chicas.</p>`;
-const NUEVE = [["Sistema fotovoltaico de 2.25 kW",492341.18],["Alquiler de excavadora hidráulica",282432.43],["Mantenimiento de rodillo vibratorio",143445.95],["Alquiler de camión volquete",139283.78],["Alquiler de camión volquete (otro)",139283.78],["Alquiler de excavadora de 1.9 m³",139283.78],["Aditivo para concreto",90431.37],["Gasohol regular",28977.25],["Perforación y voladura de rocas",null]];
+const NUEVE = [["Mantenimiento de rodillo vibratorio",139418.18],["Alquiler de camión volquete",101400],["Madera tornillo",65014.99],["Arena fina",44109.61]];
 document.getElementById("lista9").innerHTML = NUEVE.map(([t, v], i) => v == null
   ? `<div class="sin" style="--i:${i}"><span>${t}</span><span class="tenue" style="font-size:.9em">sin compras parecidas para estimar</span><em>—</em></div>`
-  : `<div style="--i:${i};--w:${(v / 492341.18 * 100).toFixed(1)}%"><span>${t}</span><i></i><em>${fmt(Math.round(v))}</em></div>`).join("");
-const CAT = [["Acero y ferretería",96.4,"27/28"],["Cemento y concreto",90.0,"27/30"],["Tuberías de riego",75.5,"71/94"],["Maquinaria y transporte",68.6,"59/86"],["Combustibles",45.8,"11/24"]];
+  : `<div style="--i:${i};--w:${(v / 139418.18 * 100).toFixed(1)}%"><span>${t}</span><i></i><em>${fmt(Math.round(v))}</em></div>`).join("");
+const CAT = [["Acero y ferretería",96.2,"50/52"],["Cemento y concreto",88.7,"47/53"],["Tuberías de riego",75.6,"99/131"],["Maquinaria y transporte",74.3,"142/191"],["Combustibles",61.1,"33/54"]];
 document.getElementById("ladoCat").innerHTML = CAT.map(([t, v, f], i) =>
   `<div style="--i:${i};--w:${v}%;--k:${v >= 70 ? "var(--a)" : "var(--p)"}" title="${f}"><span>${t}</span><i></i><em>${v.toFixed(1)} %</em></div>`).join("");
-const MOD = [["Comparación de precios",20.5],["Subasta inversa electrónica",36.5],["Concurso público abreviado",40],["Adjudicación simplificada",44],["Licitación pública abreviada",55],["Licitación pública",89]];
+const MOD = [["Comparación de precios",19],["Subasta inversa electrónica",35],["Concurso público abreviado",38],["Adjudicación simplificada",38],["Licitación pública abreviada",55],["Licitación pública",79]];
 document.getElementById("ladoMod").innerHTML = `<p class="suave" style="font-size:.8em;margin-bottom:.2em">Días (mediana) según la modalidad</p>` + MOD.map(([t, v], i) =>
-  `<div style="--i:${i};--w:${(v / 89 * 100).toFixed(1)}%;--k:var(--d)"><span>${t}</span><i></i><em>${String(v).replace(".5", ".5")}</em></div>`).join("");
+  `<div style="--i:${i};--w:${(v / 79 * 100).toFixed(1)}%;--k:var(--d)"><span>${t}</span><i></i><em>${String(v).replace(".5", ".5")}</em></div>`).join("");
 
-const SIETE = [["Válvula de compuerta de hierro",285500],["Geotextil de polipropileno",488500],["Válvula mariposa de hierro",504500],["Tapa de caja de agua · la del medio",627735,1],["Tubo de PVC para alcantarillado",1042800],["Gavión de 1 × 1 × 2 m",1697367],["Tubo de fierro dúctil",2053034]];
-document.getElementById("siete").innerHTML = SIETE.map(([t, v, m], i) =>
-  `<div style="--i:${i};--w:${(v / 2053034 * 100).toFixed(1)}%;--k:${m ? "var(--c)" : "#4f6b88"}"${m ? ' class="med"' : ""}><span${m ? ' style="color:var(--texto);font-weight:700"' : ""}>${t}</span><i></i><em>${fmt(v)}</em></div>`).join("");
+const SIETE = [70800,75000,88800,97500,115500,120400,136400,171000,180000,190000,191700,212300,229500,233400,297000,300000,310000,318000,418000,427200,455000];
+document.getElementById("siete").className = "r columnas";
+document.getElementById("siete").innerHTML = SIETE.map((v, i) =>
+  `<i class="${i === 10 ? "med" : ""}" style="--i:${i};--h:${(v / 455000 * 100).toFixed(1)}%" title="S/ ${fmt(v)}"></i>`).join("") +
+  `<span>S/ 70,800</span><b>S/ 191,700 · la del medio</b><span>S/ 455,000</span>`;
 
 /* Cables de la fila de hechos a sus catálogos */
 const filaHecho = document.getElementById("filaHecho"), cables = document.getElementById("cables");
@@ -737,6 +813,23 @@ function dibujarCables() {
 filaHecho.addEventListener("pointerover", e => { const t = e.target.closest("[data-une],.cat"); if (t) { fijo = t.dataset.une || t.dataset.cat; marcar(fijo); } });
 filaHecho.addEventListener("pointerleave", () => { fijo = null; });
 addEventListener("resize", () => { if (slides[actual]?.contains(filaHecho)) dibujarCables(); });
+
+/* Rótulo de sección, títulos palabra por palabra y turnos de aparición */
+const SECCION = [[1,"De dónde salen los datos"],[5,"Cómo se ordenan"],[6,"Una compra real"],[10,"Carga y verificación"],[12,"Los resultados"],[18,"El sistema"],[21,"Cierre"]];
+slides.forEach((s, i) => {
+  const sec = SECCION.filter(x => x[0] <= i).pop();
+  if (sec) { const d = document.createElement("p"); d.className = "rotulo"; d.innerHTML = `<i></i>${SECCION.indexOf(sec) + 1} · ${sec[1]}`;
+    const caja = s.querySelector(".izq, .ancho"); caja.prepend(d); }
+  let n = 0;
+  const partir = nodo => [...nodo.childNodes].forEach(c => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) { f.append(t); return; } const w = document.createElement("span"); w.className = "w"; w.style.setProperty("--w-i", n++); w.textContent = t; f.append(w); });
+      c.replaceWith(f); }
+    else if (c.nodeName !== "BR") partir(c);
+  });
+  s.querySelectorAll("h1, h2").forEach(partir);
+  [".dims span", ".piezas span", ".reglas li", ".campos > *", ".medidas-fila div", ".cadena > *", ".paradas .num"].forEach(q => s.querySelectorAll(q).forEach((el, j) => el.style.setProperty("--j", j)));
+});
 
 /* Escalonado de entradas */
 slides.forEach(s => s.querySelectorAll(".r").forEach((el, i) => { if (!el.style.getPropertyValue("--i")) el.style.setProperty("--i", i); }));
@@ -778,6 +871,7 @@ function ir(i) {
   notas.innerHTML = `<b>${nombre}:</b> ` + (s.querySelector("template.nota")?.innerHTML || "");
   actual = i; history.replaceState(null, "", "#" + (i + 1));
   contar(s);
+  if (antes && !reducido) document.getElementById("franja").animate([{ transform:"scaleX(0)", opacity:1 }, { transform:"scaleX(1)", opacity:1, offset:.7 }, { transform:"scaleX(1)", opacity:0 }], { duration:900, easing:"cubic-bezier(.77,0,.175,1)" });
   clearInterval(cicloCables);
   if (s.contains(filaHecho)) {
     cables.innerHTML = ""; setTimeout(dibujarCables, 1150);
@@ -840,7 +934,7 @@ pintarCarrusel();
   const terreno = new THREE.Points(tg, new THREE.PointsMaterial({ color: "#3fb8c4", size: .16, transparent: true, opacity: .55 }));
   scene.add(terreno);
 
-  /* Cubos: las 329 solicitudes */
+  /* Cubos: las 578 solicitudes */
   const N = DATOS.length;
   const est = DATOS.map(s => s[0]), anio = DATOS.map(s => +s[1]), bin = DATOS.map(s => s[2] === "-" ? -1 : +s[2]);
   const cubosG = new THREE.Group(); scene.add(cubosG);
@@ -855,33 +949,33 @@ pintarCarrusel();
   function nube(i) { const [a, b, c] = semilla[i], th = a * Math.PI * 2, ph = Math.acos(2 * b - 1), r = 6 + 9 * Math.cbrt(c);
     return { x: r * Math.sin(ph) * Math.cos(th), y: r * Math.cos(ph), z: r * Math.sin(ph) * Math.sin(th), s: 1, c: COL[est[i]] }; }
   const fondo = new THREE.Color("#081a2e");
-  function reposo(i) { const [a, b, c] = semilla[i]; return { x: (a - .5) * 110, y: -16.5 + c * .3, z: -4 - b * 30, s: .4, c: "#" + new THREE.Color(COL[est[i]]).lerp(fondo, .45).getHexString() }; }
+  function reposo(i) { const [a, b, c] = semilla[i]; return { x: (a - .5) * 110, y: -19 + c * .3, z: -4 - b * 30, s: .3, c: "#" + new THREE.Color(COL[est[i]]).lerp(fondo, .7).getHexString() }; }
   const orden = { a: 0, p: 1, c: 2, d: 3 };
   const enOrden = [...Array(N).keys()].sort((x, y) => orden[est[x]] - orden[est[y]] || x - y);
   const waffle = new Array(N);
   { let col0 = 0, k = 0;
     for (const g of ["a", "p", "c", "d"]) { const ids = enOrden.filter(i => est[i] === g);
-      ids.forEach((i, j) => { const col = col0 + Math.floor(j / 16), fila = j % 16; waffle[i] = { x: (col - 12) * 1.05, y: (fila - 7.5) * 1.05, z: 0, s: 1, c: COL[g] }; });
-      col0 += Math.ceil(ids.length / 16) + 1; k += ids.length; } }
+      ids.forEach((i, j) => { const col = col0 + Math.floor(j / 24), fila = j % 24; waffle[i] = { x: (col - 13) * .9, y: (fila - 11.5) * .9, z: 0, s: .86, c: COL[g] }; });
+      col0 += Math.ceil(ids.length / 24) + 1; k += ids.length; } }
   const abiertas = new Array(N);
   { let ic = 0, id = 0;
     for (let i = 0; i < N; i++) {
-      if (est[i] === "c") abiertas[i] = { x: (ic++ - 4) * 2.6, y: 2.2, z: 4, s: 1.9, c: COL.c };
-      else if (est[i] === "d") abiertas[i] = { x: (id++ - 2) * 2.6, y: -3.6, z: 2, s: 1.3, c: COL.d };
+      if (est[i] === "c") abiertas[i] = { x: (ic++ - 1.5) * 2.6, y: 2.2, z: 4, s: 1.9, c: COL.c };
+      else if (est[i] === "d") abiertas[i] = { x: (id++ - 2.5) * 2.6, y: -3.6, z: 2, s: 1.3, c: COL.d };
       else abiertas[i] = { ...waffle[i], z: -14, s: .55, c: COL.apagado };
     } }
   const porAnio = new Array(N);
-  { for (let y = 2; y <= 6; y++) {
+  { for (let y = 0; y <= 8; y++) {
       const ids = [...Array(N).keys()].filter(i => (est[i] === "a" || est[i] === "p") && anio[i] === y).sort((x, z) => orden[est[x]] - orden[est[z]]);
-      ids.forEach((i, j) => { const capa = Math.floor(j / 9), c = j % 9;
-        porAnio[i] = { x: (y - 4) * 5.6 + (c % 3 - 1) * 1.05, y: -8.2 + capa * 1.05, z: (Math.floor(c / 3) - 1) * 1.05, s: 1, c: COL[est[i]] }; });
+      ids.forEach((i, j) => { const capa = Math.floor(j / 6), c = j % 6;
+        porAnio[i] = { x: (y - 4) * 3 + (c % 3 - 1) * .75, y: -8.2 + capa * .75, z: (Math.floor(c / 3) - .5) * .75, s: .68, c: COL[est[i]] }; });
     }
     for (let i = 0; i < N; i++) if (!porAnio[i]) porAnio[i] = reposo(i); }
   const porDias = new Array(N);
   { for (let b = 0; b < 9; b++) {
       const ids = [...Array(N).keys()].filter(i => bin[i] === b);
-      ids.forEach((i, j) => { const capa = Math.floor(j / 4), c = j % 4;
-        porDias[i] = { x: (b - 4) * 3.1 + (c % 2 - .5) * 1.05, y: -8.2 + capa * 1.05, z: (Math.floor(c / 2) - .5) * 1.05, s: 1, c: b >= 2 && b <= 4 ? COL.a : "#5f7d9c" }; });
+      ids.forEach((i, j) => { const capa = Math.floor(j / 8), c = j % 8;
+        porDias[i] = { x: (b - 4) * 3.3 + (c % 4 - 1.5) * .72, y: -8.2 + capa * .72, z: (Math.floor(c / 4) - .5) * .72, s: .65, c: b >= 2 && b <= 4 ? COL.a : "#5f7d9c" }; });
     }
     for (let i = 0; i < N; i++) if (!porDias[i]) porDias[i] = reposo(i); }
   function flujo(i, t) { const [a, b, c] = semilla[i]; const u = (i / N + t * .012) % 1;
@@ -891,7 +985,7 @@ pintarCarrusel();
     nube:     { cubos: i => nube(i), g: [19, 0, 0], rot: [0, 0, 0], gira: true },
     uno:      { cubos: i => i === 0 ? { x: 24, y: 1.5, z: 8, s: 5, c: COL.a } : reposo(i), g: [0, 0, 0], rot: [0, 0, 0] },
     waffleuno:{ cubos: i => i === 0 ? { ...waffle[0], z: 3.2, s: 1.75, c: "#ffffff" } : waffle[i], g: [19, 0, 0], rot: [.08, -.38, 0] },
-    final:    { cubos: i => nube(i), g: [29, 3, -6], rot: [0, 0, 0], gira: true, esc: .72 },
+    final:    { cubos: i => nube(i), g: [36, 9, -14], rot: [0, 0, 0], gira: true, esc: .72 },
     flujo:    { cubos: null, dinamico: flujo, g: [0, 0, 0], rot: [0, 0, 0] },
     reposo:   { cubos: i => reposo(i), g: [0, 0, 0], rot: [0, 0, 0] },
     estrella: { cubos: i => reposo(i), g: [0, 0, 0], rot: [0, 0, 0], estrella: true },
@@ -932,18 +1026,18 @@ pintarCarrusel();
   estrella.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: "#9fc3d8", transparent: true, opacity: .55 })));
 
   /* Etiquetas de columnas (año y días) */
-  const ANIOS = [[2, "2022", "58 %"], [3, "2023", "65 %"], [4, "2024", "74 %"], [5, "2025", "76 %"], [6, "2026", "80 %"]];
-  const ALTO_A = { 2: 12, 3: 31, 4: 78, 5: 125, 6: 69 };
+  const ANIOS = [[0, "2018", "60 %"], [1, "2019", "75 %"], [2, "2020", "95 %"], [3, "2021", "80 %"], [4, "2022", "72 %"], [5, "2023", "69 %"], [6, "2024", "74 %"], [7, "2025", "76 %"], [8, "2026", "79 %"]];
+  const ALTO_A = { 0: 10, 1: 20, 2: 60, 3: 44, 4: 58, 5: 70, 6: 78, 7: 125, 8: 103 };
   ANIOS.forEach(([y, t, pc]) => {
-    const x = (y - 4) * 5.6, abajo = new THREE.Object3D(), arriba = new THREE.Object3D();
-    abajo.position.set(x, -10.2, 1.6); arriba.position.set(x, -8.2 + Math.ceil(ALTO_A[y] / 9) * 1.05 + 1.1, 0);
+    const x = (y - 4) * 3, abajo = new THREE.Object3D(), arriba = new THREE.Object3D();
+    abajo.position.set(x, -10.2, 1.6); arriba.position.set(x, -8.2 + Math.ceil(ALTO_A[y] / 6) * .75 + 1.1, 0);
     cubosG.add(abajo, arriba);
     etiqueta(t, "pie", abajo, "anio"); etiqueta(pc, "top", arriba, "anio", COL.a);
   });
-  const BINS = ["≤10", "11–20", "21–30", "31–40", "41–50", "51–60", "61–80", "81–100", "+100"], CNT = [3, 27, 45, 53, 39, 16, 18, 8, 9];
+  const BINS = ["≤10", "11–20", "21–30", "31–40", "41–50", "51–60", "61–80", "81–100", "+100"], CNT = [15, 45, 90, 103, 55, 23, 25, 10, 11];
   BINS.forEach((t, b) => {
-    const x = (b - 4) * 3.1, abajo = new THREE.Object3D(), arriba = new THREE.Object3D();
-    abajo.position.set(x, -10.2, 1.2); arriba.position.set(x, -8.2 + Math.ceil(CNT[b] / 4) * 1.05 + 1, 0);
+    const x = (b - 4) * 3.3, abajo = new THREE.Object3D(), arriba = new THREE.Object3D();
+    abajo.position.set(x, -10.2, 1.2); arriba.position.set(x, -8.2 + Math.ceil(CNT[b] / 8) * .72 + 1, 0);
     cubosG.add(abajo, arriba);
     etiqueta(t, "pie", abajo, "dias"); etiqueta(String(CNT[b]), "top", arriba, "dias", b >= 2 && b <= 4 ? COL.a : "#a9c0cf");
   });
@@ -1031,5 +1125,7 @@ pintarCarrusel();
 
 ir(Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
 </script>
+<script src="codigo.js"></script>
+<script src="visor.js"></script>
 </body>
 </html>

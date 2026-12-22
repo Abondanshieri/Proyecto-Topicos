@@ -22,8 +22,6 @@ router = APIRouter(prefix="/api/kpi", tags=["KPIs (data mart)"])
 
 RAIZ_PROYECTO = Path(__file__).resolve().parents[3]
 DATAMART_DIR = Path(os.environ.get("PRORRIDRE_DATAMART_DIR") or RAIZ_PROYECTO / "datamart" / "salida")
-# El corte lo imprime el ETL (fecha máxima de los procesos) y no queda escrito en los CSV.
-FECHA_CORTE = dt.date.fromisoformat(os.environ.get("PRORRIDRE_FECHA_CORTE") or "2026-10-03")
 DIAS_ESTANCADA = 180
 
 TABLAS = (
@@ -136,6 +134,21 @@ def _cargar():
     _nombres_de_pantalla(conn)
     conn.commit()
     return conn
+
+
+def fecha_corte():
+    """La escribe el ETL: fecha máxima de los procesos cargados."""
+    valor = os.environ.get("PRORRIDRE_FECHA_CORTE")
+    if not valor:
+        valor = (DATAMART_DIR / "fecha_corte.txt").read_text(encoding="utf-8").strip()
+    return dt.date.fromisoformat(valor)
+
+
+def recargar():
+    """Tras ejecutar el ETL: la siguiente consulta vuelve a leer los CSV."""
+    global _conexion
+    with _candado:
+        _conexion = None
 
 
 def consultar(sql, parametros=()):
@@ -261,7 +274,7 @@ def filtros():
         ),
         "categorias": sorted((f["categoria"] for f in categorias if f["categoria"]),
                              key=lambda c: (c == "Otros", c)),
-        "fecha_corte": FECHA_CORTE.isoformat(),
+        "fecha_corte": fecha_corte().isoformat(),
         "ordenes_desde": _fecha_iso(ordenes["desde"]),
         "ordenes_hasta": _fecha_iso(ordenes["hasta"]),
         "meses_sin_ordenes": _meses_sin_ordenes(),
@@ -391,7 +404,7 @@ def ciclo(anio: int | None = Query(None, ge=2000, le=2100),
             "obra": f["obra"],
             "publicacion": publicada.isoformat(),
             "cierre_estimado": _fecha_iso(f["sk_fecha_cierre_estimada"]),
-            "dias": (FECHA_CORTE - publicada).days,
+            "dias": (fecha_corte() - publicada).days,
             "estancada": bool(f["es_estancada"]),
             "monto_base": f["monto_base"],  # None: no hay comparables suficientes
             "monto_es_estimado": bool(f["monto_es_estimado"]),

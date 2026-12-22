@@ -1,0 +1,37 @@
+/* Actualizar datos */
+dialog.carga { width: min(40rem, calc(100% - 2rem)); margin: auto; padding: 1.4rem 1.6rem 1.6rem; border: 0; border-radius: var(--r-grande); background: var(--panel); color: var(--tinta); box-shadow: var(--sombra-alta); opacity: 0; transform: scale(.96); transition: opacity 180ms ease, transform 220ms var(--salida), overlay 220ms allow-discrete, display 220ms allow-discrete; }
+dialog.carga[open] { opacity: 1; transform: none; }
+@starting-style { dialog.carga[open] { opacity: 0; transform: scale(.96); } }
+dialog.carga::backdrop { background: rgba(15, 23, 54, .5); backdrop-filter: blur(3px); }
+.carga header { display: flex; align-items: center; justify-content: space-between; }
+.carga h2 { margin: 0; font-family: var(--titulo); font-size: 1.6rem; }
+.carga h3 { display: flex; align-items: center; gap: .55rem; margin: 1.15rem 0 .65rem; font-size: 1rem; }
+.carga h3 i { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--cobalto); color: #fff; font-style: normal; font-size: .85rem; }
+.carga-portales { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; }
+.carga-portal { display: grid; gap: .15rem; padding: .95rem 1.05rem; border: 1.5px solid var(--linea); border-radius: var(--r-bloque); color: var(--tinta); text-decoration: none; transition: border-color 160ms ease, background-color 160ms ease, transform 140ms var(--salida); }
+.carga-portal:hover { border-color: var(--cobalto); background: var(--cobalto-suave); color: var(--tinta); }
+.carga-portal:active { transform: scale(.98); }
+.carga-portal span { color: var(--tinta-2); font-size: .9rem; }
+.carga-portal em { display: flex; align-items: center; gap: .35rem; margin-top: .55rem; color: var(--cobalto); font-style: normal; font-weight: 700; }
+.carga-zona { display: grid; justify-items: center; gap: .2rem; padding: 1.5rem; border: 2px dashed var(--linea-fuerte); border-radius: var(--r-bloque); background: var(--hundido); text-align: center; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease; }
+.carga-zona:hover, .carga-zona.encima, .carga-zona:focus-within { border-color: var(--cobalto); background: var(--cobalto-suave); }
+.carga-zona .ico { width: 2rem; height: 2rem; color: var(--cobalto); transform: rotate(180deg); }
+.carga-zona span { color: var(--tinta-2); font-size: .9rem; }
+.carga-zona input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.carga-error { margin: .75rem 0 0; padding: .65rem .85rem; border-radius: var(--r-control); background: var(--coral-suave); color: var(--coral); font-weight: 650; }
+.carga [data-paso="proceso"], .carga [data-paso="listo"] { display: grid; justify-items: center; gap: .65rem; padding: 2rem 0 .5rem; text-align: center; }
+.carga [data-paso][hidden] { display: none; }
+.carga-nombre { margin: 0; color: var(--tinta-2); font-size: .9rem; word-break: break-all; }
+.carga-giro { width: 3.4rem; height: 3.4rem; border: 5px solid var(--cobalto-suave); border-top-color: var(--cobalto); border-radius: 50%; animation: carga-giro .8s linear infinite; }
+@keyframes carga-giro { to { transform: rotate(1turn); } }
+.carga-ok { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; background: var(--verde-suave); color: var(--verde); }
+.carga-ok .ico { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.carga-titular { justify-content: center; }
+.carga .carga-titular { margin: 0; font-size: 1.2rem; }
+.carga-cambios { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; width: 100%; margin: .4rem 0 .8rem; }
+.carga-cambios div { padding: .75rem .4rem; border-radius: var(--r-bloque); background: var(--hundido); }
+.carga-cambios dt { color: var(--tinta-2); font-size: .82rem; }
+.carga-cambios dd { display: grid; margin: .2rem 0 0; font-variant-numeric: tabular-nums; }
+.carga-cambios s { color: var(--gris); font-size: .85rem; }
+.carga-cambios strong { font-family: var(--titulo); font-size: 1.35rem; }
+@media (prefers-reduced-motion: reduce) { dialog.carga { transition: none; transform: none; } }

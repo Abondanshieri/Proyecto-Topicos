@@ -26,7 +26,7 @@ def _solicitudes_detenidas():
         "titulo": "Solicitudes detenidas",
         "cifra": len(detenidas),
         "unidad": "solicitud" if len(detenidas) == 1 else "solicitudes",
-        "fecha": kpi_routes.FECHA_CORTE.isoformat(),
+        "fecha": kpi_routes.fecha_corte().isoformat(),
         "fuente": "OECE/SEACE",
         "criterio": f"En curso hace más de {abiertas['dias_estancada']} días a la fecha de corte.",
         "destino": {"vista": "ejecutiva", "subtab": None, "etiqueta": "Abrir Resumen"},
@@ -46,7 +46,7 @@ def _solicitudes_detenidas():
 def _obras():
     catalogo = kpi_routes.obras(anio=None, provincia=None, categoria=None)["obras"]
     vigentes = [o for o in catalogo if o["pim"]]
-    corte = kpi_routes.FECHA_CORTE.isoformat()
+    corte = kpi_routes.fecha_corte().isoformat()
     destino = {"vista": "logistica", "subtab": None, "etiqueta": "Abrir Obras"}
     alertas = []
 

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/red.css">
   <link rel="stylesheet" href="css/visor3d.css">
   <link rel="stylesheet" href="css/modulos.css">
+  <link rel="stylesheet" href="css/carga.css">
   <link rel="icon" href="assets/logo.jpg" type="image/jpeg">
   <!-- Librerías locales (funcionan en la LAN sin Internet) -->
   <script src="js/vendor/chart.umd.min.js"></script>
@@ -105,6 +106,7 @@
               <select class="filtro" id="fProvincia" aria-label="Provincia"><option value="">Todas las provincias</option></select>
               <select class="filtro filtro-ancho" id="fCategoria" aria-label="Categoría de material"><option value="">Todos los materiales</option></select>
               <button class="btn btn-sm btn-ghost" type="button" id="fLimpiar" hidden>Quitar filtros</button>
+              <button class="btn btn-sm btn-primary al-final" type="button" id="btnCarga" hidden><svg class="ico" aria-hidden="true"><use href="#i-refrescar"/></svg>Actualizar datos</button>
             </div>
             <div class="estado-vacio" id="errorEjecutiva" role="alert" hidden><p></p><button class="btn btn-sm btn-ghost" type="button" data-reintentar>Reintentar</button></div>
 
@@ -460,6 +462,7 @@
   <script src="js/red.js"></script>
   <script src="js/sistema.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/carga.js"></script>
   <script src="js/inventory.js"></script>
 </body>
 </html>

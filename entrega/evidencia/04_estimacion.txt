@@ -1,24 +1,18 @@
                 nomenclatura                |  unidad  | cantidad | detenida |     metodo_etl      | n_etl | monto_etl |     metodo_sql      | n_sql | monto_sql | coincide 
 --------------------------------------------+----------+----------+----------+---------------------+-------+-----------+---------------------+-------+-----------+----------
- CP SER-SM-2-2026-PRORRIDRE/DEC-1           | Servicio |     1.00 |        0 | MATERIAL            |    11 | 418000.00 | MATERIAL            |    11 | 418000.00 | t
- CP SER-SM-3-2026-PRORRIDRE/DEC-1           | Servicio |     1.00 |        0 | CATEGORIA           |    46 | 206140.00 | CATEGORIA           |    46 | 206140.00 | t
- CP-ABR-5-2026-PRORRIDRE/DEC-2              | Servicio |     1.00 |        0 | CATEGORIA_MODALIDAD |    21 | 212300.00 | CATEGORIA_MODALIDAD |    21 | 212300.00 | t
- CP SER-SM-1-2026-PRORRIDRE/DEC-1           | Servicio |     1.00 |        0 | CATEGORIA           |    46 | 206140.00 | CATEGORIA           |    46 | 206140.00 | t
- LP-SM-3-2026-GR-PRORRIDRE/CS-1             | Unidad   |     1.00 |        0 | MODALIDAD           |     7 | 627735.00 | MODALIDAD           |     7 | 627735.00 | t
- LP-ABR-8-2026-PRORRIDRE/DEC-1              | Galon    |  1960.00 |        0 | CATEGORIA           |    11 |  36946.00 | CATEGORIA           |    11 |  36946.00 | t
- LP-ABR-5-2026-PRORRIDRE/DEC-1              | Unidad   |     1.00 |        0 | MODALIDAD           |    13 | 115300.00 | MODALIDAD           |    13 | 115300.00 | t
- CP SER-SM-1-2026-PRORRIDRE/DEC-1           | Servicio |     1.00 |        0 | CATEGORIA           |    46 | 206140.00 | CATEGORIA           |    46 | 206140.00 | t
- CP-ABR-9-2026-PRORRIDRE/DEC-1              | M3       |  3735.00 |        0 | SIN_BASE            |     0 |           | SIN_BASE            |     0 |           | t
- AS-SM-8-2024-PRORRIDRE/CSP-1               | Unidad   |   700.00 |        1 | MATERIAL_MODALIDAD  |     4 | 153650.00 | MATERIAL_MODALIDAD  |     4 | 153650.00 | t
- SIE-SIE-13-2025-PRORRIDRE/OEC-1            | Galon    |  5250.00 |        1 | MATERIAL_MODALIDAD  |    11 |  98962.50 | MATERIAL_MODALIDAD  |    11 |  98962.50 | t
+ CP SER-SM-1-2026-PRORRIDRE/DEC-1           | Servicio |     1.00 |        0 | MATERIAL            |    12 | 139425.00 | MATERIAL            |    12 | 139425.00 | t
+ CP-ABR-5-2026-PRORRIDRE/DEC-2              | Servicio |     1.00 |        0 | CATEGORIA_MODALIDAD |    21 | 191700.00 | CATEGORIA_MODALIDAD |    21 | 191700.00 | t
+ LP-ABR-10-2026-PRORRIDRE/DEC-1             | Unidad   |     1.00 |        0 | CATEGORIA           |     8 |  81450.00 | CATEGORIA           |     8 |  81450.00 | t
+ AS-SM-8-2024-PRORRIDRE/CSP-1               | Unidad   |   700.00 |        1 | MATERIAL_MODALIDAD  |     8 | 139782.92 | MATERIAL_MODALIDAD  |     8 | 139782.92 | t
+ SIE-SIE-13-2025-PRORRIDRE/OEC-1            | Galon    |  5250.00 |        1 | MATERIAL_MODALIDAD  |    30 |  92363.16 | MATERIAL_MODALIDAD  |    30 |  92363.16 | t
  CP Homologación-ABR-8-2025-PRORRIDRE/DEC-1 | Servicio |     1.00 |        1 | MATERIAL            |     4 | 361000.00 | MATERIAL            |     4 | 361000.00 | t
- CP-ABR-14-2025-PRORRIDRE/DEC-2             | Servicio |     1.00 |        1 | CATEGORIA_MODALIDAD |    21 | 212300.00 | CATEGORIA_MODALIDAD |    21 | 212300.00 | t
+ CP-ABR-14-2025-PRORRIDRE/DEC-2             | Servicio |     1.00 |        1 | MATERIAL            |    12 | 139425.00 | MATERIAL            |    12 | 139425.00 | t
  LP-ABR-1-2026-PRORRIDRE/DEC-1              | Unidad   |     1.00 |        1 | CATEGORIA_MODALIDAD |     9 | 118000.00 | CATEGORIA_MODALIDAD |     9 | 118000.00 | t
-(14 rows)
+(8 rows)
 
  abiertas_en_cero | estimadas | sin_base | diferencias 
 ------------------+-----------+----------+-------------
-               14 |        13 |        1 |           0
+                8 |         8 |        0 |           0
 (1 row)
 
 DO

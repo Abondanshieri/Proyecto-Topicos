@@ -1,11 +1,11 @@
 sk_modalidad,modalidad,origen
 0,No identificada,N/A
-1,Subasta Inversa Electrónica,REAL_SEACE
-2,Adjudicación Simplificada,REAL_SEACE
+1,Adjudicación Simplificada,REAL_SEACE
+2,Subasta Inversa Electrónica,REAL_SEACE
 3,Comparación de Precios,REAL_SEACE
-4,Concurso Público,REAL_SEACE
-5,Concurso Público Abreviado,REAL_SEACE
-6,Licitación Pública,REAL_SEACE
+4,Licitación Pública,REAL_SEACE
+5,Concurso Público,REAL_SEACE
+6,Concurso Público Abreviado,REAL_SEACE
 7,Concurso Público de Servicios,REAL_SEACE
 8,Adjudicación Simplificada-Homologación,REAL_SEACE
 9,Licitación Pública Abreviada,REAL_SEACE

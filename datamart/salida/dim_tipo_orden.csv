@@ -1,14 +1,26 @@
 sk_tipo_orden,tipo_orden,tipo_contratacion,estado,origen
 0,,,,N/A
-1,Orden de Servicio,Hasta 8 UIT,Comprometida,REAL_OECE
-2,Orden de Compra,Hasta 8 UIT,Comprometida,REAL_OECE
-3,Orden de Compra,Catálogo electrónico,Anulada,REAL_OECE
-4,Orden de Compra,Catálogo electrónico,Comprometida,REAL_OECE
-5,Orden de Compra,Hasta 8 UIT,Anulada,REAL_OECE
-6,Orden de Servicio,Proceso de selección,Comprometida,REAL_OECE
-7,Orden de Compra,Proceso de selección,Comprometida,REAL_OECE
+1,Orden de Compra,Otro,Emitida,REAL_OECE
+2,Orden de Servicio,Otro,Emitida,REAL_OECE
+3,Orden de Servicio,Otro,Comprometida,REAL_OECE
+4,Orden de Servicio,Otro,Devengada,REAL_OECE
+5,Orden de Servicio,Hasta 8 UIT,Emitida,REAL_OECE
+6,Orden de Compra,Hasta 8 UIT,Emitida,REAL_OECE
+7,Orden de Compra,Proceso de selección,Emitida,REAL_OECE
 8,Orden de Servicio,Hasta 8 UIT,Anulada,REAL_OECE
-9,Orden de Compra,Proceso de selección,Anulada,REAL_OECE
-10,Orden de Compra,Catálogo electrónico,Devengada,REAL_OECE
-11,Orden de Compra,Hasta 8 UIT,Devengada,REAL_OECE
-12,Orden de Servicio,Proceso de selección,Anulada,REAL_OECE
+9,Orden de Compra,Hasta 8 UIT,Anulada,REAL_OECE
+10,Orden de Compra,Otro,Anulada,REAL_OECE
+11,Orden de Servicio,Hasta 8 UIT,Devengada,REAL_OECE
+12,Orden de Compra,Hasta 8 UIT,Devengada,REAL_OECE
+13,Orden de Servicio,Hasta 8 UIT,Comprometida,REAL_OECE
+14,Orden de Compra,Catálogo electrónico,Devengada,REAL_OECE
+15,Orden de Compra,Catálogo electrónico,Comprometida,REAL_OECE
+16,Orden de Compra,Hasta 8 UIT,Comprometida,REAL_OECE
+17,Orden de Servicio,Proceso de selección,Emitida,REAL_OECE
+18,Orden de Compra,Proceso de selección,Anulada,REAL_OECE
+19,Orden de Compra,Otro,Devengada,REAL_OECE
+20,Orden de Compra,Otro,Comprometida,REAL_OECE
+21,Orden de Servicio,Proceso de selección,Anulada,REAL_OECE
+22,Orden de Compra,Catálogo electrónico,Anulada,REAL_OECE
+23,Orden de Servicio,Proceso de selección,Comprometida,REAL_OECE
+24,Orden de Compra,Proceso de selección,Comprometida,REAL_OECE

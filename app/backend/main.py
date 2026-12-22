@@ -7,6 +7,7 @@ from auth import rol_requerido, sesion_requerida
 from database import init_db
 from routes.admin_routes import router as admin_router
 from routes.auth_routes import router as auth_router
+from routes.datos_routes import router as datos_router
 from routes.alertas_routes import router as alertas_router
 from routes.infra_routes import router as infra_router
 from routes.inventory_routes import router as inventory_router, ensure_inventory_seed
@@ -34,6 +35,7 @@ app.include_router(alertas_router, dependencies=con_sesion)
 app.include_router(infra_router, dependencies=solo_red)
 app.include_router(inventory_router, dependencies=solo_red)
 app.include_router(kpi_router, dependencies=con_sesion)
+app.include_router(datos_router, dependencies=[Depends(rol_requerido("Directivo", "TI Admin"))])
 app.include_router(admin_router)  # cada ruta exige el perfil de Informática
 
 # Montaje de archivos estáticos (CSS, JS, Assets)

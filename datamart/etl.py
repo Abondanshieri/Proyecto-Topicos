@@ -34,7 +34,7 @@ def leer(ruta):
 
 
 def ocds(nombre):
-    return [r for a in (2024, 2025, 2026)
+    return [r for a in range(2018, 2027)
             for r in leer(ENT / "seace_procesos" / f"{a}_{nombre}.csv")]
 
 
@@ -291,7 +291,7 @@ def main():
     for it in ocds("tender_items"):
         p = procesos[it["main_id"]]
         pub = fecha(p["tender_datePublished"])
-        if pub.year < 2022:
+        if pub.year < 2018:
             continue
         k = (it["main_id"], it["id"])
         a, c = adj_item.get(k), con_item.get(k)
@@ -424,8 +424,10 @@ def main():
                 ["", "", "", "N/A"])
     d_cat = Dim("sk_categoria", ["categoria", "origen"], ["Otros", "DERIVADO"])
     pedidos, vistas, naturales = [], set(), {}
-    for r in leer(ENT / "oece_ordenes_compra_servicio_2024_2026.csv"):
+    for r in leer(ENT / "oece_ordenes_compra_servicio_2018_2026.csv"):
         if r["RUC_ENTIDAD"] != RUC_PRORRIDRE:
+            continue
+        if fecha(r["FECHA_DE_EMISION"]).year < 2018:  # alcance del data mart: 2018 en adelante
             continue
         huella = tuple(v for k, v in r.items() if k != "_archivo")
         if huella in vistas:  # el portal republica archivos: quitar filas idénticas
@@ -489,6 +491,7 @@ def main():
         d += dt.timedelta(days=1)
 
     print(f"Fecha de corte de procesos: {corte}")
+    (SAL / "fecha_corte.txt").write_text(corte.isoformat(), encoding="utf-8")
     for nombre, filas in (("dim_tiempo", tiempo), ("dim_obra", d_obra.filas),
                           ("dim_beneficiario", d_ben.filas), ("dim_material", d_mat.filas),
                           ("dim_modalidad", d_mod.filas), ("dim_etapa", d_eta.filas),
