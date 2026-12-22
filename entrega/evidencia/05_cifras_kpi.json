@@ -1,0 +1,1 @@
+{"pipeline" : {"items" : 9, "base" : 2028701.00, "ponderado" : 1455479.52, "estimados" : 8, "sin_monto" : 1}, "estancados" : {"items" : 5, "base" : 943912.50}, "conversion" : {"aprobadas" : 235, "cerradas" : 315, "tasa" : 74.6}, "ciclo" : {"n" : 218, "promedio" : 42.8, "mediana" : 36}}

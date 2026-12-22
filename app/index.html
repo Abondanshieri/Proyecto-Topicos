@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="light">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PRORRIDRE, Gobierno Regional de Puno">
+  <title>Entrar — PRORRIDRE</title>
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/acceso.css">
+  <link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+</head>
+<body class="acceso">
+  <!-- Plano de riego visto desde arriba: el canal principal y sus ramales entre las parcelas -->
+  <svg class="plano" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path class="parcela t1" d="M366 -29 563 -28 576 127 403 150ZM586 133 753 122 806 272 633 287ZM760 121 926 90 922 270 813 271ZM1311 85 1444 49 1508 237 1283 228ZM1531 38 1620 27 1630 198 1569 218ZM284 340 390 296 423 484 279 482ZM1153 246 1276 237 1311 427 1186 435ZM1281 236 1392 240 1396 408 1316 426ZM1396 240 1511 245 1482 390 1400 408ZM604 473 771 450 800 621 622 633ZM777 450 862 440 892 611 806 621ZM1487 397 1591 397 1613 557 1506 547ZM1596 397 1702 396 1727 568 1618 557ZM1509 554 1725 575 1691 708 1530 744ZM160 868 293 855 361 981 173 998ZM1005 791 1100 787 1135 939 1048 925ZM1182 784 1289 763 1327 936 1211 950ZM1294 762 1378 745 1424 925 1332 936Z"/>
+    <path class="parcela t2" d="M62 -7 203 -12 193 143 35 145ZM211 -12 358 -29 395 150 200 143ZM1206 -87 1293 -72 1305 78 1232 91ZM1452 -103 1588 -145 1618 20 1451 40ZM405 157 577 134 624 288 397 288ZM934 89 1137 113 1144 239 930 270ZM1144 113 1229 98 1217 234 1151 239ZM24 335 97 330 114 482 25 484ZM102 330 277 340 272 483 119 482ZM633 295 806 279 771 443 604 466ZM813 279 922 278 952 422 778 442ZM-102 496 111 490 95 656 -81 704ZM431 491 596 474 614 633 459 621ZM1053 435 1182 443 1202 590 1079 596ZM102 664 195 660 217 855 157 860ZM461 628 616 641 659 779 520 816ZM1359 603 1501 555 1522 745 1382 736ZM816 817 904 804 940 938 845 950Z"/>
+    <path class="parcela t3" d="M-146 11 -30 2 -35 147 -120 149ZM571 -29 704 -65 751 114 584 126ZM711 -66 879 -54 924 82 759 114ZM-117 156 29 153 93 322 -81 336ZM122 152 196 151 277 333 195 328ZM201 151 396 158 389 288 283 332ZM1232 98 1305 86 1277 229 1221 234ZM1450 48 1527 39 1566 219 1514 236ZM-82 343 19 336 20 485 -104 488ZM1040 262 1147 247 1181 436 1072 428ZM1517 244 1630 207 1699 388 1488 389ZM340 490 426 491 453 621 372 635ZM959 429 1048 435 1074 596 990 601ZM1188 443 1313 435 1351 596 1208 590ZM-80 713 96 664 150 861 -49 836ZM199 659 310 655 293 848 221 854ZM317 654 453 629 512 817 300 847ZM809 629 985 610 998 784 817 809ZM991 609 1093 603 1087 781 1004 784ZM1383 744 1524 753 1578 908 1429 925ZM1531 752 1692 715 1718 868 1585 907Z"/>
+    <path class="parcela t4" d="M888 -54 1095 -105 1136 105 933 81ZM1299 -72 1445 -102 1444 41 1310 78ZM397 295 625 295 595 466 431 483ZM928 277 1035 262 1067 428 958 422ZM278 490 336 491 369 636 314 646ZM866 440 955 429 986 601 896 611ZM1208 597 1352 604 1375 737 1184 776ZM-48 843 152 868 165 998 -7 1038ZM521 824 660 786 682 947 486 970ZM667 786 810 817 840 949 689 947ZM908 804 1001 791 1044 925 944 938ZM1104 788 1178 785 1207 950 1139 940Z"/>
+    <path class="parcela t5" d="M-26 1 57 -6 30 146 -31 146ZM1102 -105 1202 -87 1228 91 1143 105ZM35 153 118 152 191 328 99 322ZM120 489 273 490 308 646 104 655ZM1319 434 1481 398 1500 547 1358 595ZM623 640 801 629 809 810 666 779ZM1097 603 1202 597 1177 777 1091 781ZM300 855 513 825 478 971 368 981Z"/>
+    <path class="surcos" d="M-10 15L-18 131M6 13L-6 131M22 12L8 131M38 10L20 131M1329 -63L1336 56M1358 -69L1363 48M1387 -75L1390 41M1416 -82L1417 34M150 505L146 637M182 505L186 635M213 506L225 634M244 506L264 632M294 505L322 629M304 505L332 627M316 506L344 625M327 506L355 623M887 455L911 592M905 453L929 590M922 450L947 588M940 448L965 586M1354 443L1382 569M1387 436L1412 560M1419 427L1440 551M1451 420L1470 542M663 653L691 770M697 652L720 776M732 650L750 782M766 648L778 787M1117 620L1109 762M1138 619L1126 761M1158 617L1145 761M1179 616L1162 760M1236 615L1224 751M1265 616L1261 744M1294 616L1298 738M1324 617L1336 731M-4 866L24 1012M35 870L59 1005M74 874L94 998M114 877L129 992M547 831L527 950M576 824L565 946M604 816L604 940M633 810L642 936M698 808L717 932M726 813L746 933M756 819L777 934M784 825L807 935M931 814L960 922M949 812L980 920M968 809L1000 917M986 807L1020 915M1122 802L1150 926M1137 803L1163 928M1151 802L1177 930M1166 802L1190 932"/>
+    <path class="cauce tronco" pathLength="1" d="M1622 23L1447 44L1278 232L1149 242L925 274L956 425L774 446L599 470L456 624L313 650L99 659L-53 839"/>
+    <path class="cauce rama" pathLength="1" d="M1278 232L1315 431L1355 600L1504 550L1526 749L1583 912"/>
+    <path class="cauce rama" pathLength="1" d="M925 274L929 85L756 118L581 130L567 -32"/>
+    <path class="cauce rama" pathLength="1" d="M774 446L805 625L813 814L663 782L686 950"/>
+    <path class="cauce rama" pathLength="1" d="M456 624L427 488L276 486L281 337L98 326L-84 340"/>
+    <path class="cauce rama" pathLength="1" d="M313 650L295 852L366 984"/>
+    <path class="corriente" d="M1622 23L1447 44L1278 232L1149 242L925 274L956 425L774 446L599 470L456 624L313 650L99 659L-53 839M1278 232L1315 431L1355 600L1504 550L1526 749L1583 912M925 274L929 85L756 118L581 130L567 -32M774 446L805 625L813 814L663 782L686 950M456 624L427 488L276 486L281 337L98 326L-84 340M313 650L295 852L366 984"/>
+    <circle class="compuerta" cx="1278" cy="232" r="8"/>
+    <circle class="compuerta" cx="925" cy="274" r="8"/>
+    <circle class="compuerta" cx="774" cy="446" r="8"/>
+    <circle class="compuerta" cx="456" cy="624" r="8"/>
+    <circle class="compuerta" cx="313" cy="650" r="8"/>
+  </svg>
+
+  <header class="acceso-marca">
+    <img src="assets/logo.jpg" alt="">
+    <div>
+      <h1>PRORRIDRE</h1>
+      <p>Gobierno Regional de Puno</p>
+    </div>
+  </header>
+
+  <main class="acceso-puerta">
+    <div class="pestanas sobre-noche" role="tablist" aria-label="Acceso">
+      <button type="button" role="tab" id="tabEntrar" aria-controls="formEntrar" aria-selected="true">Entrar</button>
+      <button type="button" role="tab" id="tabCrear" aria-controls="formCrear" aria-selected="false" tabindex="-1">Crear cuenta</button>
+    </div>
+
+    <div class="hoja">
+      <form id="formEntrar" role="tabpanel" aria-labelledby="tabEntrar" novalidate>
+        <div class="form-group">
+          <label for="loginUser">Usuario o DNI</label>
+          <input type="text" id="loginUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPass">Contraseña</label>
+          <div class="clave">
+            <input type="password" id="loginPass" name="password" autocomplete="current-password" required>
+            <button type="button" data-ver="loginPass" aria-pressed="false">Ver</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+      </form>
+
+      <form id="formCrear" role="tabpanel" aria-labelledby="tabCrear" novalidate hidden>
+        <div class="form-group ancho">
+          <label for="regNombre">Nombres y apellidos</label>
+          <input type="text" id="regNombre" name="nombre" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="regDni">DNI</label>
+          <input type="text" id="regDni" name="dni" inputmode="numeric" maxlength="8" pattern="[0-9]{8}" required>
+        </div>
+        <div class="form-group">
+          <label for="regCargo">Cargo</label>
+          <input type="text" id="regCargo" name="cargo" autocomplete="organization-title" required>
+        </div>
+        <div class="form-group">
+          <label for="regRol">Área</label>
+          <select id="regRol" name="rol" required>
+            <option value="" disabled selected>Elegir</option>
+            <option value="Residente de Obra">Residente de obra</option>
+            <option value="Abastecimiento">Abastecimiento</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="regUser">Usuario</label>
+          <input type="text" id="regUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="form-group">
+          <label for="regPass">Contraseña</label>
+          <div class="clave">
+            <input type="password" id="regPass" name="password" autocomplete="new-password" minlength="8" required>
+            <button type="button" data-ver="regPass" aria-pressed="false">Ver</button>
+          </div>
+        </div>
+        <p class="nota ancho">Mínimo 8 caracteres. Los perfiles de Directivo e Informática los asigna un administrador.</p>
+        <button type="submit" class="btn btn-primary">Crear cuenta</button>
+      </form>
+
+      <div class="mensaje" id="mensaje" role="alert" hidden>
+        <span id="mensajeTexto"></span>
+        <button type="button" class="enlace-boton" id="reintentar" hidden>Reintentar</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const formularios = { tabEntrar: $("formEntrar"), tabCrear: $("formCrear") };
+    const pestanas = Object.keys(formularios).map($);
+
+    function avisar(texto, reintentable = false) {
+      $("mensaje").hidden = !texto;
+      $("mensajeTexto").textContent = texto || "";
+      $("reintentar").hidden = !reintentable;
+    }
+
+    function elegir(pestana) {
+      pestanas.forEach(p => {
+        const activa = p === pestana;
+        p.setAttribute("aria-selected", String(activa));
+        p.tabIndex = activa ? 0 : -1;
+        formularios[p.id].hidden = !activa;
+      });
+      document.title = `${pestana.textContent} — PRORRIDRE`;
+      avisar("");
+    }
+
+    pestanas.forEach((pestana, i) => {
+      pestana.addEventListener("click", () => elegir(pestana));
+      pestana.addEventListener("keydown", e => {
+        if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+        const otra = pestanas[(i + 1) % pestanas.length];
+        elegir(otra);
+        otra.focus();
+      });
+    });
+
+    document.querySelectorAll("[data-ver]").forEach(boton => boton.addEventListener("click", () => {
+      const campo = $(boton.dataset.ver);
+      const ver = campo.type === "password";
+      campo.type = ver ? "text" : "password";
+      boton.textContent = ver ? "Ocultar" : "Ver";
+      boton.setAttribute("aria-pressed", String(ver));
+    }));
+
+    /* Marca los campos que faltan o no cumplen y lleva el cursor al primero. */
+    function revisar(form, textos) {
+      let primero = null;
+      let mensaje = "";
+      form.querySelectorAll("input, select").forEach(campo => {
+        const mal = !campo.value.trim() || !campo.checkValidity();
+        if (mal) campo.setAttribute("aria-invalid", "true");
+        else campo.removeAttribute("aria-invalid");
+        if (mal && !primero) {
+          primero = campo;
+          mensaje = textos[campo.id] || "Complete los campos marcados.";
+        }
+      });
+      primero?.focus();
+      avisar(mensaje);
+      return !primero;
+    }
+
+    document.addEventListener("input", e => e.target.removeAttribute?.("aria-invalid"));
+
+    async function enviar(form, accion, espera) {
+      const boton = form.querySelector('[type="submit"]');
+      const texto = boton.textContent;
+      boton.disabled = true;
+      boton.textContent = espera;
+      avisar("");
+      const resultado = await accion(Object.fromEntries(
+        [...new FormData(form)].map(([clave, valor]) => [clave, clave === "password" ? valor : valor.trim()])
+      ));
+      if (resultado.success) {
+        window.location.replace("dashboard.html");
+        return;
+      }
+      boton.disabled = false;
+      boton.textContent = texto;
+      avisar(resultado.status === 401 ? "Usuario o contraseña incorrectos." : resultado.message, resultado.sinServidor);
+    }
+
+    $("formEntrar").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!revisar(e.target, { loginUser: "Escriba su usuario o DNI.", loginPass: "Escriba su contraseña." })) return;
+      enviar(e.target, d => Auth.entrar(d.username, d.password), "Entrando…");
+    });
+
+    $("formCrear").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!revisar(e.target, { regDni: "El DNI tiene 8 números.", regPass: "La contraseña necesita al menos 8 caracteres.", regRol: "Elija su área." })) return;
+      enviar(e.target, d => Auth.registrar(d), "Creando…");
+    });
+
+    async function comprobar() {
+      avisar("");
+      if (Auth.getSession()) {
+        const estado = await Auth.verificar();
+        if (estado === "ok") return window.location.replace("dashboard.html");
+        if (estado === "invalida") Auth.borrar();
+      }
+      if (!await Auth.hayServidor()) avisar(Auth.SIN_SERVIDOR, true);
+    }
+
+    $("reintentar").addEventListener("click", comprobar);
+    comprobar();
+    if (window.matchMedia("(pointer: fine)").matches) $("loginUser").focus();
+  })();
+  </script>
+</body>
+</html>

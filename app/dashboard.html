@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="light">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PRORRIDRE: contrataciones, obras y red institucional">
+  <title>Resumen — PRORRIDRE</title>
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/datos.css">
+  <link rel="stylesheet" href="css/red.css">
+  <link rel="stylesheet" href="css/visor3d.css">
+  <link rel="stylesheet" href="css/modulos.css">
+  <link rel="icon" href="assets/logo.jpg" type="image/jpeg">
+  <!-- Librerías locales (funcionan en la LAN sin Internet) -->
+  <script src="js/vendor/chart.umd.min.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/OrbitControls.js"></script>
+</head>
+<body>
+  <!-- ═══════ ICONOS ═══════ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-obra" viewBox="0 0 24 24"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0M3 20c3-3 6 3 9 0s6 3 9 0"/></symbol>
+    <symbol id="i-red" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></symbol>
+    <symbol id="i-campana" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10 21h4"/></symbol>
+    <symbol id="i-flujo" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 10-13h-7z"/></symbol>
+    <symbol id="i-informe" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></symbol>
+    <symbol id="i-externo" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M11 8l-4 4 4 4M7 12h10"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-refrescar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></symbol>
+    <symbol id="i-enchufe" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17.5v.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z"/></symbol>
+    <symbol id="i-servidor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5v.01M7 16.5v.01"/></symbol>
+    <symbol id="i-disco" viewBox="0 0 24 24"><path d="M5 3h12l2 2v16H5zM8 3v6h8V3M8 21v-7h8v7"/></symbol>
+    <symbol id="i-conmutador" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="2"/><path d="M6 12v.01M10 12v.01M14 12v.01M18 12v.01"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-impresora" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="12" rx="2"/><path d="M5 15H4V4h11v1"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M21 3 3 10.500l7 3 3 7zM10 13.500 21 3"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-net-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.500 16.500 4 4"/></symbol>
+    <symbol id="i-net-historial" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4M12 8v5l3 2"/></symbol>
+    <symbol id="i-net-deshacer" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></symbol>
+    <symbol id="i-net-papelera" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-net-descargar" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-net-movil" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-net-nube" viewBox="0 0 24 24"><path d="M7 19h10.500a4 4 0 0 0 .500-8 6 6 0 0 0-11.600-1.500A4.800 4.800 0 0 0 7 19z"/></symbol>
+    <symbol id="i-net-flecha" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-net-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+  </svg>
+
+  <div class="dashboard-layout" id="dashLayout">
+
+    <!-- ═══════ BARRA: navegación y título (la pestaña activa) ═══════ -->
+    <header class="barra-app">
+      <a class="marca" href="#ejecutiva" data-view="ejecutiva" title="PRORRIDRE, Gobierno Regional de Puno"><img src="assets/logo.jpg" alt=""><span>PRORRIDRE</span></a>
+      <nav class="nav-principal" aria-label="Secciones">
+        <ul>
+          <li><a href="#ejecutiva" data-view="ejecutiva" id="nav-ejecutiva" class="active" aria-current="page">Resumen</a></li>
+          <li><a href="#logistica" data-view="logistica" id="nav-logistica">Obras</a></li>
+          <li><a href="#infraestructura" data-view="infraestructura" id="nav-infraestructura">Red</a></li>
+          <li><a href="#alertas" data-view="alertas" id="nav-alertas">Alertas<b class="nav-badge" id="badge-alertas"></b></a></li>
+          <li><a href="#reportes" data-view="reportes" id="nav-reportes">Informe</a></li>
+          <li><a href="#sistema" data-view="sistema" id="nav-sistema">Sistema</a></li>
+        </ul>
+      </nav>
+      <div class="barra-fin">
+        <!-- Única mención de la fecha de corte de los datos -->
+        <p class="fecha-corte" id="statusDatos" hidden></p>
+        <details class="cuenta" id="cuenta">
+          <summary id="userIniciales" aria-label="Su cuenta">··</summary>
+          <div class="cuenta-menu">
+            <b id="userName"></b>
+            <span id="userRole"></span>
+            <button class="btn btn-sm btn-ghost" type="button" onclick="Auth.logout()"><svg class="ico" aria-hidden="true"><use href="#i-salir"/></svg>Cerrar sesión</button>
+          </div>
+        </details>
+      </div>
+    </header>
+    <h1 class="solo-lector" id="pageTitle">Resumen</h1>
+
+    <div class="aviso-sistema" id="avisoSistema" role="alert" hidden>
+      <span>Sin conexión con el servidor.</span>
+      <button class="btn btn-sm" type="button" id="reintentarServidor">Reintentar</button>
+    </div>
+
+      <main class="main-content" id="contenido">
+
+        <!-- ═══════════ RESUMEN ═══════════ -->
+        <section class="view-panel active" id="view-ejecutiva">
+          <div class="pm llena">
+            <div class="pm-filtros" role="search" aria-label="Filtros del resumen">
+              <select class="filtro" id="fAnio" aria-label="Año"><option value="">Todos los años</option></select>
+              <select class="filtro" id="fProvincia" aria-label="Provincia"><option value="">Todas las provincias</option></select>
+              <select class="filtro filtro-ancho" id="fCategoria" aria-label="Categoría de material"><option value="">Todos los materiales</option></select>
+              <button class="btn btn-sm btn-ghost" type="button" id="fLimpiar" hidden>Quitar filtros</button>
+            </div>
+            <div class="estado-vacio" id="errorEjecutiva" role="alert" hidden><p></p><button class="btn btn-sm btn-ghost" type="button" data-reintentar>Reintentar</button></div>
+
+            <div class="pm-mesa" id="contenidoEjecutiva">
+              <div class="pm-instrumentos" role="group" aria-label="Indicadores">
+                <button type="button" class="inst inst-pipeline" data-abre="pipeline" aria-controls="pmDetalle" aria-expanded="false">
+                  <span class="inst-nombre">Pipeline ponderado <span class="estimado">estimado</span></span>
+                  <strong class="inst-cifra" id="kpiPipelineValor">—</strong>
+                  <span class="inst-grafico" id="kpiPipelineGrafico" aria-hidden="true"></span>
+                  <span class="inst-pie" id="kpiPipelineDetalle"></span>
+                </button>
+                <button type="button" class="inst inst-conversion" data-abre="conversion" aria-controls="pmDetalle" aria-expanded="false">
+                  <span class="inst-nombre">Tasa de conversión</span>
+                  <strong class="inst-cifra" id="kpiConversionValor">—</strong>
+                  <span class="inst-grafico" id="kpiConversionGrafico" aria-hidden="true"></span>
+                  <span class="inst-pie" id="kpiConversionDetalle"></span>
+                </button>
+                <button type="button" class="inst inst-ciclo" data-abre="ciclo" aria-controls="pmDetalle" aria-expanded="false">
+                  <span class="inst-nombre">Tiempo de ciclo de aprobación</span>
+                  <strong class="inst-cifra" id="kpiCicloValor">—</strong>
+                  <span class="inst-grafico" id="kpiCicloGrafico" aria-hidden="true"></span>
+                  <span class="inst-pie" id="kpiCicloDetalle"></span>
+                </button>
+              </div>
+
+              <section class="pm-campo" aria-labelledby="recorridoTitulo">
+                <header class="pm-cabeza">
+                  <h2 id="recorridoTitulo"><span class="num" id="recorridoTotal">—</span> solicitudes</h2>
+                </header>
+                <div class="tramos" id="canalDestinos" role="group" aria-label="Qué pasó con las solicitudes"></div>
+                <div class="mosaico" id="canalAgua"></div>
+                <div class="pm-cortes">
+                  <div class="corte">
+                    <h3>Cerradas por año</h3>
+                    <div class="anios" id="pmAnios" role="group" aria-label="Aprobadas y no logradas por año de cierre"></div>
+                  </div>
+                  <div class="corte corte-material">
+                    <h3>Aprobación por material</h3>
+                    <ul class="filas" id="pmMateriales"></ul>
+                  </div>
+                </div>
+              </section>
+
+              <section class="pm-cola" aria-labelledby="colaTitulo">
+                <header class="pm-cabeza">
+                  <h2 id="colaTitulo">Requieren acción</h2>
+                </header>
+                <div class="segmentos" id="colaFiltro" role="group" aria-label="Mostrar solicitudes abiertas">
+                  <button type="button" data-cola="todas" aria-pressed="true">Abiertas <b class="num">0</b></button>
+                  <button type="button" data-cola="detenidas" aria-pressed="false">Detenidas <b class="num">0</b></button>
+                  <button type="button" data-cola="vigentes" aria-pressed="false">En curso <b class="num">0</b></button>
+                </div>
+                <ol class="cola" id="colaLista"></ol>
+              </section>
+
+              <aside class="pm-detalle" id="pmDetalle" aria-labelledby="pmDetalleTitulo" hidden>
+                <header class="detalle-cabeza">
+                  <button type="button" class="icono-btn" id="pmDetalleVolver" aria-label="Volver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+                  <h2 id="pmDetalleTitulo" tabindex="-1">Detalle</h2>
+                  <button type="button" class="icono-btn" id="pmDetalleCerrar" aria-label="Cerrar detalle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                </header>
+                <div class="detalle-cuerpo" id="pmDetalleCuerpo"></div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════ LOGÍSTICA Y PROYECTOS ═══════════ -->
+        <section class="view-panel" id="view-logistica">
+          <div class="ob llena">
+            <div class="estado-vacio" id="errorLogistica" role="alert" hidden><p></p><button class="btn btn-sm btn-ghost" type="button" data-reintentar>Reintentar</button></div>
+            <div class="ob-mesa" id="obMesa">
+
+              <section class="ob-maestro" aria-labelledby="obTitulo">
+                <h2 id="obTitulo" class="solo-lector">Lista de obras</h2>
+                <div class="ob-barra" role="search" aria-label="Filtros de obras">
+                  <input class="filtro" type="search" id="fObraBuscar" placeholder="Buscar obra o código" aria-label="Buscar obra por nombre, distrito o código" autocomplete="off">
+                  <select class="filtro" id="fObraProvincia" aria-label="Provincia"><option value="">Todas las provincias</option></select>
+                  <button type="button" class="btn btn-sm btn-ghost" id="obExportar" title="Descargar la lista visible en CSV"><svg class="ico" aria-hidden="true"><use href="#i-net-descargar"/></svg>CSV</button>
+                </div>
+                <button type="button" class="ob-cartera" id="obCartera"><span>Todas las órdenes</span><b class="num" id="obCarteraCifra">—</b></button>
+                <div class="ob-lista">
+                  <table class="ob-tabla">
+                    <thead>
+                      <tr>
+                        <th scope="col"><button type="button" data-orden="nombre">Obra</button></th>
+                        <th scope="col" class="d"><button type="button" data-orden="avance_fisico">Avance</button></th>
+                        <th scope="col" class="d col-ancha"><button type="button" data-orden="ejecucion_pim">Ejecución</button></th>
+                        <th scope="col" class="d col-media" aria-sort="descending"><button type="button" data-orden="pim">PIM 2026</button></th>
+                        <th scope="col" class="d"><button type="button" data-orden="ordenes">Órdenes</button></th>
+                        <th scope="col" class="d col-ancha"><button type="button" data-orden="monto_ordenes">Ordenado</button></th>
+                        <th scope="col" class="d col-ancha"><button type="button" data-orden="items_abiertos">Abiertas</button></th>
+                      </tr>
+                    </thead>
+                    <tbody id="obFilas"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <article class="ob-ficha" id="obFicha" aria-labelledby="obFichaNombre">
+                <header class="ficha-cabeza">
+                  <button type="button" class="icono-btn" id="obVolver" aria-label="Volver a la lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
+                  <div class="ficha-titulo">
+                    <h2 id="obFichaNombre" tabindex="-1">—</h2>
+                    <p id="obFichaLugar"></p>
+                  </div>
+                  <details class="mas" id="obFichaMas"><summary>Ver detalle</summary><div id="obFichaDetalle"></div></details>
+                </header>
+                <div class="ficha-medidas" id="obMedidas"></div>
+                <dl class="ficha-cifras" id="obCifras"></dl>
+                <div class="segmentos ficha-seg" id="obSeg" role="group" aria-label="Contenido de la ficha">
+                  <button type="button" data-panel="ordenes" aria-pressed="true">Órdenes <b class="num" id="obSegOrdenes">0</b></button>
+                  <button type="button" data-panel="solicitudes" aria-pressed="false">Solicitudes <b class="num" id="obSegSolicitudes">0</b></button>
+                </div>
+                <div class="ficha-cuerpo" id="obCuerpo" data-panel="ordenes">
+                  <section class="ficha-ordenes" aria-label="Órdenes de compra y servicio">
+                    <div class="ordenes-barra">
+                      <div class="segmentos" id="ocModo" role="group" aria-label="Forma de ver las órdenes">
+                        <button type="button" data-modo="lista" aria-pressed="true">Lista</button>
+                        <button type="button" data-modo="meses" aria-pressed="false">Por mes</button>
+                        <button type="button" data-modo="categorias" aria-pressed="false">Categorías</button>
+                      </div>
+                      <select class="filtro" id="fOcAnio" aria-label="Año de emisión"><option value="">Todos los años</option></select>
+                      <select class="filtro" id="fOcCategoria" aria-label="Categoría de la orden"><option value="">Todas las categorías</option></select>
+                      <input class="filtro" type="search" id="fOcBuscar" placeholder="Número, descripción o proveedor" aria-label="Buscar en las órdenes" autocomplete="off">
+                      <button class="btn btn-sm btn-ghost" type="button" id="fOcLimpiar" hidden>Quitar filtros</button>
+                    </div>
+                    <p class="ordenes-total num" id="ocTotal" role="status"></p>
+                    <div class="ordenes-vistas" id="ocVistas" data-modo="lista">
+                      <div class="ov ov-lista">
+                        <div class="rollo">
+                          <table class="oc-tabla">
+                            <thead><tr><th scope="col">Fecha</th><th scope="col">Orden</th><th scope="col" class="d">Monto</th><th scope="col">Estado</th></tr></thead>
+                            <tbody id="comprasTableBody"></tbody>
+                          </table>
+                        </div>
+                        <div class="paginas">
+                          <span class="num" id="comprasTotal" aria-live="polite"></span>
+                          <button class="btn btn-sm btn-ghost" type="button" id="comprasPrev">Anterior</button>
+                          <button class="btn btn-sm btn-ghost" type="button" id="comprasNext">Siguiente</button>
+                        </div>
+                      </div>
+                      <div class="ov ov-meses"><div class="meses" id="ocMeses"></div></div>
+                      <div class="ov ov-categorias"><ul class="filas" id="ocCategorias"></ul></div>
+                    </div>
+                  </section>
+                  <section class="ficha-solicitudes" id="obSolicitudes" aria-label="Solicitudes de la obra"></section>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════ INFRAESTRUCTURA TI ═══════════ -->
+        <section class="view-panel llena" id="view-infraestructura">
+
+          <div class="red-barra">
+            <div class="view-tabs red-tabs">
+              <button class="view-tab active" type="button" data-subtab="red3d" onclick="switchSubTab(this,'infraestructura')">Edificio 3D</button>
+              <button class="view-tab" type="button" data-subtab="redinv" onclick="switchSubTab(this,'infraestructura')">Inventario</button>
+              <button class="view-tab" type="button" data-subtab="redestado" onclick="switchSubTab(this,'infraestructura')">Conexión</button>
+            </div>
+            <p class="red-enlace" id="redEnlace" role="status"></p>
+          </div>
+
+          <div class="view-panel active" id="subtab-red3d">
+            <div id="network3dContainer" class="llena">
+              <div id="net3dCanvasArea"></div>
+            </div>
+          </div>
+
+          <div class="view-panel" id="subtab-redinv">
+          <section class="panel inv llena" id="networkInventory" aria-label="Inventario de equipos">
+            <div class="inv-barra" role="search" aria-label="Filtros del inventario">
+              <input type="search" class="campo inv-buscar" id="inventorySearch" placeholder="Buscar nombre, IP o MAC" aria-label="Buscar equipo" autocomplete="off">
+              <div class="inv-filtros">
+                <select class="campo" id="inventoryFloorFilter" aria-label="Piso">
+                  <option value="">Piso</option>
+                  <option value="1">Piso 1</option><option value="2">Piso 2</option><option value="3">Piso 3</option>
+                  <option value="4">Piso 4</option><option value="5">Piso 5</option><option value="6">Piso 6</option>
+                  <option value="7">Piso 7</option><option value="0">Sin piso</option>
+                </select>
+                <select class="campo" id="inventoryTypeFilter" aria-label="Tipo"><option value="">Tipo</option></select>
+                <select class="campo" id="inventoryOfficeFilter" aria-label="Oficina"><option value="">Oficina</option></select>
+                <select class="campo" id="inventoryStatusFilter" aria-label="Revisión del dato">
+                  <option value="">Revisión</option>
+                  <option value="validado">Validado</option><option value="corregido">Corregido</option><option value="pendiente">Pendiente</option>
+                </select>
+                <select class="campo" id="inventoryNetFilter" aria-label="Respuesta en la red">
+                  <option value="">Respuesta</option>
+                  <option value="activo">Responde</option><option value="sin_respuesta">Sin respuesta</option><option value="desconocido">Sin comprobar</option>
+                </select>
+                <select class="campo" id="inventorySubnetFilter" aria-label="Subred"><option value="">Subred</option></select>
+                <button class="btn btn-sm btn-ghost" id="inventoryClearFilters" type="button" hidden>Limpiar</button>
+              </div>
+              <div class="inv-acciones">
+                <button class="btn btn-sm btn-ghost" id="inventoryCheck" type="button" title="Hace ping a cada equipo del inventario"><svg class="ico" aria-hidden="true"><use href="#i-refrescar"/></svg><span>Comprobar</span></button>
+                <button class="btn btn-sm btn-ghost" id="inventoryExportCsv" type="button" title="Descargar lo filtrado en CSV"><svg class="ico" aria-hidden="true"><use href="#i-net-descargar"/></svg><span>CSV</span></button>
+                <button class="btn btn-sm btn-primary" id="inventoryAddButton" type="button"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg><span>Equipo</span></button>
+              </div>
+            </div>
+            <div class="inv-tabla" role="region" aria-label="Equipos" tabindex="0">
+              <table class="data-table inv-lista">
+                <thead>
+                  <tr>
+                    <th class="c-nombre"><button type="button" data-sort="nombre">Equipo</button></th>
+                    <th class="c-ip"><button type="button" data-sort="ip">IP</button></th>
+                    <th class="c-tipo"><button type="button" data-sort="tipo">Tipo</button></th>
+                    <th class="c-oficina"><button type="button" data-sort="oficina">Oficina</button></th>
+                    <th class="c-piso"><button type="button" data-sort="piso">Piso</button></th>
+                    <th class="c-mac"><button type="button" data-sort="mac">MAC</button></th>
+                    <th class="c-revision"><button type="button" data-sort="estado_validacion">Revisión</button></th>
+                    <th class="c-red"><button type="button" data-sort="estado_red">Respuesta</button></th>
+                  </tr>
+                </thead>
+                <tbody id="networkInventoryBody">
+                  <tr><td colspan="8" class="vacio">Cargando…</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel-pie inv-pie">
+              <strong class="num" id="inventoryResultsCount" aria-live="polite"></strong>
+              <span id="inventoryProgressLabel"></span>
+              <span class="al-final" id="inventoryCheckInfo" aria-live="polite"></span>
+            </div>
+          </section>
+          </div>
+
+          <div class="view-panel" id="subtab-redestado">
+          <div class="con llena">
+            <section class="panel noche con-ruta" aria-label="Conexión del servidor">
+              <div class="con-cabeza">
+                <h2 id="conTitular" aria-live="polite">Midiendo…</h2>
+                <button class="btn btn-sm" type="button" id="btnDiagCable" onclick="diagnosticarCableMiEquipo()">Medir de nuevo</button>
+              </div>
+              <ol class="con-camino" id="conCamino">
+                <li id="conEquipo"><svg class="ico" aria-hidden="true"><use href="#i-servidor"/></svg><span>Servidor</span><b></b><small></small></li>
+                <li id="conPuerta"><svg class="ico" aria-hidden="true"><use href="#i-conmutador"/></svg><span>Puerta de enlace</span><b></b><small></small></li>
+                <li id="conInternet"><svg class="ico" aria-hidden="true"><use href="#i-globo"/></svg><span>Internet</span><b></b><small></small></li>
+              </ol>
+              <details class="mas"><summary>Ver detalle</summary><dl class="con-datos" id="conDatos"></dl></details>
+            </section>
+            <section class="panel con-equipo" aria-label="Uso del equipo servidor">
+              <div class="panel-cabeza"><h3 id="conServidorNombre">Servidor</h3><span class="nota al-final" id="conServidorDesde"></span></div>
+              <div class="panel-cuerpo" id="conMedidores"></div>
+            </section>
+            <section class="panel con-inventario" aria-label="Respuesta de los equipos">
+              <div class="panel-cabeza"><h3>Equipos</h3></div>
+              <div class="panel-cuerpo" id="conComprobacion"></div>
+            </section>
+          </div>
+          </div>
+
+          <dialog class="cajon ficha" id="fichaEquipo" aria-labelledby="fichaTitulo">
+            <div class="cajon-cabeza">
+              <div>
+                <h2 id="fichaTitulo">Equipo</h2>
+                <p class="ficha-red" id="fichaRed"></p>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" data-cerrar aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+            </div>
+            <div class="cajon-cuerpo">
+              <form id="inventoryDeviceForm" class="ficha-form" novalidate>
+                <label class="ancho"><span>Nombre</span><input class="campo" name="nombre" maxlength="160" autocomplete="off"></label>
+                <label><span>IP</span><input class="campo font-mono" name="ip" required autocomplete="off" inputmode="decimal"></label>
+                <label><span>MAC</span><input class="campo font-mono" name="mac" maxlength="17" autocomplete="off"></label>
+                <label><span>Tipo</span><select class="campo" name="tipo"></select></label>
+                <label><span>Piso</span><select class="campo" name="piso"></select></label>
+                <label class="ancho"><span>Oficina</span><input class="campo" name="oficina" maxlength="100" list="fichaOficinas" autocomplete="off"></label>
+                <datalist id="fichaOficinas"></datalist>
+                <label><span>Usuario</span><input class="campo" name="usuario" maxlength="160" autocomplete="off"></label>
+                <label><span>Revisión</span><select class="campo" name="estado_validacion"><option value="pendiente">Pendiente</option><option value="validado">Validado</option><option value="corregido">Corregido</option></select></label>
+                <label class="ancho"><span>Fabricante</span><input class="campo" name="fabricante" maxlength="120" autocomplete="off"></label>
+                <label class="ancho"><span>Observación</span><textarea class="campo" name="observacion" maxlength="500" rows="2"></textarea></label>
+                <p class="inventory-form-error ancho" id="inventoryFormError" role="alert"></p>
+              </form>
+              <details class="mas" id="fichaDetalle"><summary>Ver detalle</summary><dl class="ficha-datos" id="fichaDatos"></dl></details>
+              <details class="mas" id="fichaHistorial"><summary>Ver historial</summary><div id="inventoryHistoryContent" aria-live="polite"></div></details>
+            </div>
+            <div class="cajon-pie">
+              <button class="btn btn-sm btn-ghost ficha-eliminar" type="button" id="fichaEliminar"><svg class="ico" aria-hidden="true"><use href="#i-net-papelera"/></svg>Eliminar</button>
+              <button class="btn btn-sm btn-ghost" type="button" id="fichaDeshacer"><svg class="ico" aria-hidden="true"><use href="#i-net-deshacer"/></svg>Deshacer</button>
+              <button class="btn btn-sm btn-primary" type="submit" form="inventoryDeviceForm" id="inventorySaveButton">Guardar</button>
+            </div>
+          </dialog>
+
+          <dialog class="confirmar" id="inventoryConfirmModal" aria-labelledby="inventoryConfirmTitle" aria-describedby="inventoryConfirmText">
+            <h3 id="inventoryConfirmTitle">Confirmar</h3>
+            <p id="inventoryConfirmText"></p>
+            <div class="confirmar-pie">
+              <button class="btn btn-sm btn-ghost" type="button" id="inventoryConfirmCancel">Cancelar</button>
+              <button class="btn btn-sm btn-primary" type="button" id="inventoryConfirmOk">Aceptar</button>
+            </div>
+          </dialog>
+
+        </section>
+
+        <!-- ═══════════ ALERTAS ═══════════ -->
+        <section class="view-panel llena" id="view-alertas">
+          <div class="maestro llena al">
+            <section class="panel al-lista" aria-label="Lista de alertas">
+              <div class="panel-cabeza">
+                <span class="nota" id="alertasCalculo" role="status">Calculando…</span>
+                <button class="btn btn-sm btn-ghost al-final" type="button" id="alertasExportar" onclick="exportarAlertas()" title="Descargar las alertas en CSV"><svg class="ico" aria-hidden="true"><use href="#i-net-descargar"/></svg>CSV</button>
+                <button class="btn btn-sm btn-ghost" type="button" id="alertasActualizar" onclick="cargarAlertas()"><svg class="ico" aria-hidden="true"><use href="#i-refrescar"/></svg>Actualizar</button>
+              </div>
+              <ul class="panel-cuerpo sin-relleno" id="alertFullList"></ul>
+            </section>
+            <section class="panel al-detalle" id="alertaDetalle" aria-label="Detalle de la alerta" tabindex="-1"></section>
+          </div>
+        </section>
+
+        <!-- ═══════════ INFORME ═══════════ -->
+        <section class="view-panel llena" id="view-reportes">
+          <div class="barra-vista inf-barra">
+            <button class="btn btn-sm btn-primary" type="button" id="btnGenSummary" onclick="generateSummary()">Crear informe</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="btnCopiarResumen" onclick="copiarResumen()" disabled><svg class="ico" aria-hidden="true"><use href="#i-copiar"/></svg>Copiar</button>
+            <button class="btn btn-sm btn-ghost" type="button" id="btnImprimirResumen" onclick="imprimirResumen()" disabled><svg class="ico" aria-hidden="true"><use href="#i-impresora"/></svg>Imprimir</button>
+            <span class="nota al-final" id="informeEstado" role="status"></span>
+          </div>
+          <article class="panel inf-hoja llena" aria-label="Informe">
+            <div class="panel-cuerpo" id="summaryContent"></div>
+            <textarea class="campo inf-manual" id="textoManual" readonly hidden aria-label="Texto del informe para copiar"></textarea>
+          </article>
+        </section>
+
+        <!-- ═══════════ SISTEMA (solo Informática) ═══════════ -->
+        <section class="view-panel llena" id="view-sistema">
+          <div class="barra-vista">
+            <div class="segmentos" role="tablist" aria-label="Secciones del sistema">
+              <button type="button" role="tab" class="seg active" data-sis="estado" aria-selected="true">Estado</button>
+              <button type="button" role="tab" class="seg" data-sis="cuentas" aria-selected="false">Cuentas</button>
+              <button type="button" role="tab" class="seg" data-sis="bitacora" aria-selected="false">Bitácora</button>
+            </div>
+            <span class="nota al-final" id="sisEstado" role="status"></span>
+            <button class="btn btn-sm btn-ghost" type="button" id="sisActualizar"><svg class="ico" aria-hidden="true"><use href="#i-refrescar"/></svg>Actualizar</button>
+          </div>
+          <div class="estado-vacio" id="sisError" role="alert" hidden><p></p></div>
+          <div class="sis-cuerpo" id="sisCuerpo"></div>
+        </section>
+
+      </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/network3d.js"></script>
+  <script src="js/flujo.js"></script>
+  <script src="js/kpi.js"></script>
+  <script src="js/modulos.js"></script>
+  <script src="js/red.js"></script>
+  <script src="js/sistema.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+                                 version                                  
+--------------------------------------------------------------------------
+ PostgreSQL 17.11 on x86_64-windows, compiled by msvc-19.44.35228, 64-bit
+(1 row)
+
+psql:sql/01_ddl.sql:2: NOTICE:  schema "dwh" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+BEGIN
+COPY 1827
+COPY 25
+COPY 25
+COPY 139
+COPY 11
+COPY 9
+COPY 580
+COPY 13
+COPY 15
+COPY 330
+COPY 2729
+COMMIT

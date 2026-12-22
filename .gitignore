@@ -1,0 +1,18 @@
+# Nombres y RUC de personas naturales tal como se publican (el data mart los anonimiza)
+datos_reales/*
+!datos_reales/FUENTES.md
+# Inventario de la red institucional (IP, MAC, equipos)
+*.db
+*.db.bak
+*.xlsx
+# Copias antiguas y originales: solo en el equipo
+_archivo/
+# El zip original contiene la base de red
+*.zip
+
+__pycache__/
+*.pyc
+.env
+
+# Clave de firma de sesiones (se crea sola en la primera ejecución)
+app/backend/.secreto

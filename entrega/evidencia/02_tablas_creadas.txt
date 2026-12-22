@@ -1,0 +1,83 @@
+              List of relations
+ Schema |       Name       | Type  |  Owner   
+--------+------------------+-------+----------
+ dwh    | dim_beneficiario | table | postgres
+ dwh    | dim_categoria    | table | postgres
+ dwh    | dim_etapa        | table | postgres
+ dwh    | dim_material     | table | postgres
+ dwh    | dim_modalidad    | table | postgres
+ dwh    | dim_obra         | table | postgres
+ dwh    | dim_proveedor    | table | postgres
+ dwh    | dim_tiempo       | table | postgres
+ dwh    | dim_tipo_orden   | table | postgres
+ dwh    | fact_oportunidad | table | postgres
+ dwh    | fact_pedido      | table | postgres
+(11 rows)
+
+      tabla       | filas 
+------------------+-------
+ dim_beneficiario |    25
+ dim_categoria    |    15
+ dim_etapa        |     9
+ dim_material     |   139
+ dim_modalidad    |    11
+ dim_obra         |    25
+ dim_proveedor    |   580
+ dim_tiempo       |  1827
+ dim_tipo_orden   |    13
+ fact_oportunidad |   330
+ fact_pedido      |  2729
+(11 rows)
+
+                                  Table "dwh.fact_oportunidad"
+          Column          |     Type      | Collation | Nullable |           Default            
+--------------------------+---------------+-----------+----------+------------------------------
+ sk_oportunidad           | integer       |           | not null | generated always as identity
+ sk_fecha_publicacion     | integer       |           | not null | 
+ sk_fecha_cierre_estimada | integer       |           | not null | 
+ sk_fecha_cierre          | integer       |           | not null | 
+ sk_obra                  | integer       |           | not null | 
+ sk_beneficiario          | integer       |           | not null | 
+ sk_material              | integer       |           | not null | 
+ sk_modalidad             | integer       |           | not null | 
+ sk_etapa                 | integer       |           | not null | 
+ nomenclatura             | text          |           |          | 
+ id_item                  | text          |           |          | 
+ unidad                   | text          |           |          | 
+ cantidad                 | numeric(14,2) |           |          | 
+ monto_referencial        | numeric(14,2) |           |          | 
+ cantidad_adjudicada      | numeric(14,2) |           |          | 
+ monto_adjudicado         | numeric(14,2) |           |          | 
+ monto_estimado           | numeric(14,2) |           |          | 
+ monto_base               | numeric(14,2) |           |          | 
+ origen_monto             | text          |           | not null | 
+ monto_es_estimado        | smallint      |           | not null | 
+ metodo_estimacion        | text          |           |          | 
+ n_comparables            | integer       |           |          | 
+ probabilidad             | numeric(5,2)  |           |          | 
+ monto_pipeline_ponderado | numeric(14,2) |           |          | 
+ es_abierta               | smallint      |           |          | 
+ es_estancada             | smallint      |           |          | 
+ es_aprobada              | smallint      |           |          | 
+ es_perdida               | smallint      |           |          | 
+ es_cerrada               | smallint      |           |          | 
+ cierre_aproximado        | smallint      |           |          | 
+ dias_hasta_adjudicacion  | integer       |           |          | 
+ dias_ciclo               | integer       |           |          | 
+Indexes:
+    "fact_oportunidad_pkey" PRIMARY KEY, btree (sk_oportunidad)
+Check constraints:
+    "fact_oportunidad_check" CHECK (monto_es_estimado = (origen_monto = 'ESTIMADO'::text)::integer)
+    "fact_oportunidad_check1" CHECK (monto_es_estimado = 0 OR es_abierta = 1 AND monto_estimado IS NOT NULL AND n_comparables >= 3)
+    "fact_oportunidad_check2" CHECK ((monto_base IS NULL) = (origen_monto = 'SIN_BASE'::text))
+    "fact_oportunidad_origen_monto_check" CHECK (origen_monto = ANY (ARRAY['REFERENCIAL'::text, 'ADJUDICADO'::text, 'ESTIMADO'::text, 'SIN_BASE'::text]))
+Foreign-key constraints:
+    "fact_oportunidad_sk_beneficiario_fkey" FOREIGN KEY (sk_beneficiario) REFERENCES dwh.dim_beneficiario(sk_beneficiario)
+    "fact_oportunidad_sk_etapa_fkey" FOREIGN KEY (sk_etapa) REFERENCES dwh.dim_etapa(sk_etapa)
+    "fact_oportunidad_sk_fecha_cierre_estimada_fkey" FOREIGN KEY (sk_fecha_cierre_estimada) REFERENCES dwh.dim_tiempo(sk_fecha)
+    "fact_oportunidad_sk_fecha_cierre_fkey" FOREIGN KEY (sk_fecha_cierre) REFERENCES dwh.dim_tiempo(sk_fecha)
+    "fact_oportunidad_sk_fecha_publicacion_fkey" FOREIGN KEY (sk_fecha_publicacion) REFERENCES dwh.dim_tiempo(sk_fecha)
+    "fact_oportunidad_sk_material_fkey" FOREIGN KEY (sk_material) REFERENCES dwh.dim_material(sk_material)
+    "fact_oportunidad_sk_modalidad_fkey" FOREIGN KEY (sk_modalidad) REFERENCES dwh.dim_modalidad(sk_modalidad)
+    "fact_oportunidad_sk_obra_fkey" FOREIGN KEY (sk_obra) REFERENCES dwh.dim_obra(sk_obra)
+

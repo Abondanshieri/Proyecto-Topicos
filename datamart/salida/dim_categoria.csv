@@ -1,0 +1,16 @@
+sk_categoria,categoria,origen
+0,Otros,DERIVADO
+1,Maquinaria y transporte,DERIVADO
+2,"Ensayos, estudios y asistencia técnica",DERIVADO
+3,Madera,DERIVADO
+4,Tuberías y accesorios de riego,DERIVADO
+5,Agregados,DERIVADO
+6,Alimentos,DERIVADO
+7,"Oficina, impresión e informática",DERIVADO
+8,Servicios básicos,DERIVADO
+9,Combustibles y lubricantes,DERIVADO
+10,"Seguridad, EPP y campamento",DERIVADO
+11,"Acero, ferretería y herramientas",DERIVADO
+12,Servicios profesionales,DERIVADO
+13,Cemento y concreto,DERIVADO
+14,Sin detalle (solo nombre de obra),DERIVADO

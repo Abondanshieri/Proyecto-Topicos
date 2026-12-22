@@ -1,0 +1,41 @@
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+ conversion_pct | ciclo_promedio | pipeline_ponderado 
+----------------+----------------+--------------------
+           74.6 |           42.8 |         1455479.52
+(1 row)
+
+ pedidos | monto_vigente 
+---------+---------------
+    2729 |   64631874.28
+(1 row)
+
+ solicitudes | monto_base | monto_ponderado | con_monto_estimado | sin_monto 
+-------------+------------+-----------------+--------------------+-----------
+           9 | 2028701.00 |      1455479.52 |                  8 |         1
+(1 row)
+
+ tipo_beneficiario | aprobadas | perdidas | conversion_pct 
+-------------------+-----------+----------+----------------
+ COMUNIDADES       |        75 |       36 |           67.6
+ INSTITUCIONAL     |         2 |        3 |           40.0
+ MICROCUENCA       |        30 |        8 |           78.9
+ NO_IDENTIFICADO   |         1 |        2 |           33.3
+ SISTEMA_RIEGO     |       127 |       31 |           80.4
+(5 rows)
+
+ contratos | promedio | mediana 
+-----------+----------+---------
+       218 |     42.8 |      36
+(1 row)
+
+ anio | ordenes | monto_vigente 
+------+---------+---------------
+ 2024 |    1142 |   26631364.41
+ 2025 |    1076 |   28131177.06
+ 2026 |     511 |    9869332.81
+(3 rows)
+
